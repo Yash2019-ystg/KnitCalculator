@@ -1,0 +1,939 @@
+---
+// StitchScale — Yarn Substitution Page
+// No Astro components, no islands, no hydration, no client directives.
+// All CSS and JS are marked is:inline so Astro passes them through untouched.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yarn Substitution Calculator — Compatibility Checker & Yardage | StitchScale</title>
+  <meta name="description" content="Free yarn substitution calculator. Check if your substitute yarn is compatible, get a fiber behavior warning, and calculate exactly how many skeins you need.">
+  <meta name="keywords" content="yarn substitution calculator, yarn compatibility checker, how many skeins do I need, yarn yardage calculator, knitting yarn swap">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style is:inline>
+/* ================================================================
+   RESET & BASE
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #FAFAF8;
+  color: #1A1A1A;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================================================================
+   LAYOUT
+   ================================================================ */
+.container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+/* ================================================================
+   HEADER
+   ================================================================ */
+.site-header { text-align: center; padding: 40px 0 28px; }
+.site-header h1 {
+  font-size: 34px; font-weight: 700; color: #2D6A4F;
+  letter-spacing: -0.5px;
+}
+.site-header p { color: #999; font-size: 14px; margin-top: 4px; font-weight: 400; }
+.nav-links { margin-top: 12px; font-size: 14px; }
+.nav-links a { color: #2D6A4F; text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; }
+.nav-links .active { color: #666; font-weight: 500; }
+.nav-links .sep { color: #CCC; margin: 0 8px; }
+
+/* ================================================================
+   CARDS
+   ================================================================ */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.03);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+}
+.card-title {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 18px; font-weight: 600; color: #1A1A1A;
+}
+.card-icon {
+  width: 32px; height: 32px; background: #E8F5E9; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #2D6A4F; font-size: 16px; flex-shrink: 0;
+}
+.card-subtitle { font-size: 13px; color: #888; margin-bottom: 16px; }
+
+/* ================================================================
+   FORM ELEMENTS & GRID
+   ================================================================ */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.col-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+  color: #2D6A4F; text-transform: uppercase; margin-bottom: 14px;
+  padding-bottom: 8px; border-bottom: 1px solid #E8F5E9;
+}
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.4px;
+  color: #888; text-transform: uppercase; margin-bottom: 6px;
+}
+input[type="number"], select {
+  width: 100%; padding: 10px 12px;
+  border: 1px solid #E0E0E0; border-radius: 8px;
+  font-family: 'Inter', sans-serif; font-size: 14px;
+  background: #fff; color: #1A1A1A;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+select { cursor: pointer; }
+input:focus, select:focus {
+  outline: none; border-color: #2D6A4F;
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+}
+
+/* ================================================================
+   BUTTONS
+   ================================================================ */
+.primary-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 14px; background: #2D6A4F; color: #fff;
+  border: none; border-radius: 10px; font-family: 'Inter', sans-serif;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: background 0.2s, transform 0.1s; margin-top: 16px;
+}
+.primary-btn:hover { background: #245A42; }
+.primary-btn:active { transform: scale(0.98); }
+
+/* ================================================================
+   RESULTS AREA - CARD 1
+   ================================================================ */
+#results-area { display: none; margin-top: 24px; border-top: 1px solid #E0E0E0; padding-top: 24px; }
+#results-area.visible { display: block; }
+
+/* VERDICT BANNER */
+.verdict-banner {
+  border-radius: 12px; padding: 16px 20px;
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 16px;
+}
+.verdict-banner.green { background: #EAF3DE; border: 2px solid #2D6A4F; }
+.verdict-banner.yellow { background: #FAEEDA; border: 2px solid #E07A00; }
+.verdict-banner.red { background: #FCEBEB; border: 2px solid #C0392B; }
+
+.verdict-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: bold; flex-shrink: 0; color: #fff;
+}
+.verdict-banner.green .verdict-icon { background: #2D6A4F; }
+.verdict-banner.yellow .verdict-icon { background: #E07A00; }
+.verdict-banner.red .verdict-icon { background: #C0392B; }
+
+.verdict-content h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.verdict-banner.green .verdict-content h3 { color: #2D6A4F; }
+.verdict-banner.yellow .verdict-content h3 { color: #B36200; }
+.verdict-banner.red .verdict-content h3 { color: #C0392B; }
+.verdict-content p { font-size: 14px; color: #444; }
+
+/* FIBER WARNING */
+.fiber-warning {
+  border-radius: 12px; padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.fiber-warning.green { background: #F0FAF0; border: 1px solid #C8E6C9; }
+.fiber-warning.yellow { background: #FFF8E1; border: 1px solid #FFECB3; }
+.fiber-warning.red { background: #FFEBEE; border: 1px solid #FFCDD2; }
+
+.fiber-warning h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: #1A1A1A; }
+.fiber-warning p { font-size: 13.5px; color: #444; }
+
+/* YARDAGE BLOCK */
+.yardage-block {
+  background: #F8FBF8; border: 1px solid #E8F5E9; border-radius: 12px;
+  padding: 16px 20px;
+}
+.yardage-placeholder { font-size: 14px; color: #666; font-style: italic; text-align: center; padding: 10px 0; }
+.yardage-result { display: none; }
+.yardage-result.visible { display: block; }
+
+.yardage-stat { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #E8F5E9; }
+.yardage-stat:last-child { border-bottom: none; }
+.yardage-stat .label { font-size: 14px; color: #555; }
+.yardage-stat .val { font-size: 16px; font-weight: 600; color: #1A1A1A; }
+.yardage-stat.highlight .val { color: #2D6A4F; font-size: 18px; }
+
+.yardage-note {
+  font-size: 12px; color: #E07A00; background: #FFF3E0;
+  padding: 8px 12px; border-radius: 6px; margin-top: 12px;
+  border-left: 3px solid #E07A00; display: none;
+}
+.yardage-note.visible { display: block; }
+
+/* ================================================================
+   QUICK YARDAGE - CARD 2
+   ================================================================ */
+.quick-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.quick-results { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 20px; }
+.quick-stat-box {
+  background: #F8FBF8; border: 1px solid #E8F5E9; border-radius: 10px;
+  padding: 14px; text-align: center;
+}
+.quick-stat-label { font-size: 11px; font-weight: 600; color: #666; text-transform: uppercase; margin-bottom: 6px; }
+.quick-stat-val { font-size: 24px; font-weight: 700; color: #2D6A4F; }
+
+/* ================================================================
+   FIBER TABLE - CARD 3
+   ================================================================ */
+.table-wrapper { overflow-x: auto; margin-top: 16px; border-radius: 8px; border: 1px solid #F0F0F0; }
+.ref-table { width: 100%; border-collapse: collapse; min-width: 600px; text-align: left; }
+.ref-table th {
+  background: #2D6A4F; color: #fff;
+  font-size: 12px; font-weight: 600; padding: 12px 16px; text-transform: uppercase;
+}
+.ref-table td { padding: 12px 16px; border-bottom: 1px solid #F0F0F0; font-size: 13px; color: #333; }
+.ref-table tbody tr:nth-child(even) { background: #FAFAF8; }
+.ref-table tbody tr:nth-child(odd) { background: #FFFFFF; }
+.ref-table tbody tr:last-child td { border-bottom: none; }
+
+.table-note { font-size: 12px; color: #666; margin-top: 12px; font-style: italic; }
+
+/* ================================================================
+   ICONS & TOOLTIP
+   ================================================================ */
+.info-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border: 1px solid #CCC; border-radius: 50%;
+  font-size: 10px; font-style: italic; color: #999; cursor: pointer;
+  flex-shrink: 0; font-family: Georgia, serif; line-height: 1;
+  transition: border-color 0.2s;
+}
+.info-icon:hover { border-color: #2D6A4F; color: #2D6A4F; }
+
+#tooltip {
+  position: fixed; background: #fff; border: 1px solid #E0E0E0;
+  border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  max-width: 240px; font-size: 12px; padding: 10px 12px;
+  color: #444; z-index: 9999; pointer-events: none;
+  opacity: 0; transition: opacity 150ms ease;
+  line-height: 1.5;
+}
+#tooltip.visible { opacity: 1; pointer-events: auto; }
+#tooltip::after {
+  content: ''; position: absolute; bottom: -6px; left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent; border-right: 6px solid transparent;
+  border-top: 6px solid #fff;
+}
+#tooltip::before {
+  content: ''; position: absolute; bottom: -7px; left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent; border-right: 6px solid transparent;
+  border-top: 6px solid #E0E0E0;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+.site-footer {
+  text-align: center; padding: 32px 0 40px;
+  font-size: 13px; color: #BBB;
+}
+.site-footer a { color: #2D6A4F; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer .sep { margin: 0 8px; }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 768px) {
+  .site-header h1 { font-size: 28px; }
+  .card { padding: 18px; }
+  .two-col, .quick-row, .quick-results { grid-template-columns: 1fr; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container">
+      <h1>StitchScale</h1>
+      <p>Knitting &amp; Crochet Pattern Tools</p>
+      <div class="nav-links">
+        <a href="/">← Gauge Calculator</a>
+        <span class="sep">|</span>
+        <span class="active">Yarn Substitution</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ============================================================
+         CARD 1: YARN COMPATIBILITY CHECKER
+         ============================================================ -->
+    <section class="card" id="compat-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="card-icon">⇄</div>
+          Yarn Compatibility Checker
+          <span class="info-icon" tabindex="0" data-tooltip="Enter your original yarn and substitute yarn details to get an instant compatibility verdict before you commit to buying.">i</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Left column: Original yarn -->
+        <div>
+          <div class="col-label">Original Yarn (from the pattern)</div>
+          
+          <div class="form-group">
+            <label class="form-label" for="orig-weight">YARN WEIGHT</label>
+            <select id="orig-weight">
+              <option value="">Select weight...</option>
+              <option value="Lace">Lace</option>
+              <option value="Fingering">Fingering</option>
+              <option value="Sport">Sport</option>
+              <option value="DK">DK</option>
+              <option value="Worsted">Worsted</option>
+              <option value="Aran">Aran</option>
+              <option value="Bulky">Bulky</option>
+              <option value="Super Bulky">Super Bulky</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orig-fiber">
+              FIBER CONTENT
+              <span class="info-icon" tabindex="0" data-tooltip="Fiber content affects stretch, drape, and how forgiving a yarn is when gauge isn't perfect.">i</span>
+            </label>
+            <select id="orig-fiber">
+              <option value="">Select fiber...</option>
+              <option value="Wool">Wool (includes merino, lambswool)</option>
+              <option value="Alpaca / Cashmere">Alpaca / Cashmere</option>
+              <option value="Cotton / Linen / Hemp">Cotton / Linen / Hemp</option>
+              <option value="Acrylic / Nylon">Acrylic / Nylon (synthetic)</option>
+              <option value="Wool-Acrylic Blend">Wool-Acrylic Blend</option>
+              <option value="Cotton-Acrylic Blend">Cotton-Acrylic Blend</option>
+              <option value="Silk Blend">Silk Blend</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orig-yardage">YARDS PER SKEIN</label>
+            <input type="number" id="orig-yardage" placeholder="e.g. 220" min="0" step="any" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="orig-skeins">SKEINS CALLED FOR IN PATTERN</label>
+            <input type="number" id="orig-skeins" placeholder="e.g. 5" min="0" step="any" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Right column: Substitute yarn -->
+        <div>
+          <div class="col-label">Substitute Yarn (what you want to use)</div>
+          
+          <div class="form-group">
+            <label class="form-label" for="sub-weight">YARN WEIGHT</label>
+            <select id="sub-weight">
+              <option value="">Select weight...</option>
+              <option value="Lace">Lace</option>
+              <option value="Fingering">Fingering</option>
+              <option value="Sport">Sport</option>
+              <option value="DK">DK</option>
+              <option value="Worsted">Worsted</option>
+              <option value="Aran">Aran</option>
+              <option value="Bulky">Bulky</option>
+              <option value="Super Bulky">Super Bulky</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sub-fiber">
+              FIBER CONTENT
+              <span class="info-icon" tabindex="0" data-tooltip="Fiber content affects stretch, drape, and how forgiving a yarn is when gauge isn't perfect.">i</span>
+            </label>
+            <select id="sub-fiber">
+              <option value="">Select fiber...</option>
+              <option value="Wool">Wool (includes merino, lambswool)</option>
+              <option value="Alpaca / Cashmere">Alpaca / Cashmere</option>
+              <option value="Cotton / Linen / Hemp">Cotton / Linen / Hemp</option>
+              <option value="Acrylic / Nylon">Acrylic / Nylon (synthetic)</option>
+              <option value="Wool-Acrylic Blend">Wool-Acrylic Blend</option>
+              <option value="Cotton-Acrylic Blend">Cotton-Acrylic Blend</option>
+              <option value="Silk Blend">Silk Blend</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="sub-yardage">YARDS PER SKEIN</label>
+            <input type="number" id="sub-yardage" placeholder="e.g. 200" min="0" step="any" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <button class="primary-btn" id="check-btn">Check Compatibility &amp; Calculate Yardage</button>
+
+      <!-- RESULTS AREA -->
+      <div id="results-area">
+        <!-- Verdict Banner -->
+        <div class="verdict-banner" id="verdict-banner">
+          <div class="verdict-icon" id="verdict-icon"></div>
+          <div class="verdict-content">
+            <h3 id="verdict-title"></h3>
+            <p id="verdict-desc"></p>
+          </div>
+        </div>
+
+        <!-- Fiber Warning -->
+        <div class="fiber-warning" id="fiber-warning">
+          <h4 id="fiber-title"></h4>
+          <p id="fiber-desc"></p>
+        </div>
+
+        <!-- Yardage Calculation -->
+        <div class="yardage-block">
+          <div class="yardage-placeholder" id="yardage-placeholder">
+            Enter yards per skein and number of skeins above to calculate yardage
+          </div>
+          <div class="yardage-result" id="yardage-result">
+            <div class="yardage-stat">
+              <span class="label">Total yards needed:</span>
+              <span class="val" id="total-yards-needed">—</span>
+            </div>
+            <div class="yardage-stat highlight">
+              <span class="label">Skeins of substitute yarn needed:</span>
+              <span class="val" id="sub-skeins-needed">—</span>
+            </div>
+            <div class="yardage-stat highlight" id="buffer-stat" style="display: none;">
+              <span class="label">With recommended 10% buffer:</span>
+              <span class="val" id="sub-skeins-buffer">—</span>
+            </div>
+            <div class="yardage-note" id="yardage-note">
+              Extra yardage recommended due to fiber difference — inelastic fibers like cotton use yarn differently than elastic ones.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CARD 2: YARDAGE CALCULATOR (STANDALONE)
+         ============================================================ -->
+    <section class="card" id="quick-calc-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="card-icon">➗</div>
+          Quick Yardage Calculator
+        </div>
+      </div>
+      <p class="card-subtitle">Already know your yarns are compatible? Just calculate how many skeins you need.</p>
+
+      <div class="quick-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label" for="quick-total-yards">TOTAL YARDS NEEDED</label>
+          <input type="number" id="quick-total-yards" placeholder="e.g. 1100" min="0" step="any" autocomplete="off">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label" for="quick-sub-yards">YARDS PER SKEIN (SUBSTITUTE)</label>
+          <input type="number" id="quick-sub-yards" placeholder="e.g. 200" min="0" step="any" autocomplete="off">
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="form-label" for="quick-buffer">
+            EXTRA BUFFER %
+            <span class="info-icon" tabindex="0" data-tooltip="A buffer accounts for swatching, mistakes, and dye lot variations. 10% is standard — use 15% for complex colorwork or large garments.">i</span>
+          </label>
+          <input type="number" id="quick-buffer" placeholder="e.g. 10" value="10" min="0" step="any" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="quick-results">
+        <div class="quick-stat-box">
+          <div class="quick-stat-label">Skeins needed (exact)</div>
+          <div class="quick-stat-val" id="quick-exact">—</div>
+        </div>
+        <div class="quick-stat-box">
+          <div class="quick-stat-label">Skeins to buy (rounded up)</div>
+          <div class="quick-stat-val" id="quick-rounded">—</div>
+        </div>
+        <div class="quick-stat-box">
+          <div class="quick-stat-label">With buffer</div>
+          <div class="quick-stat-val" id="quick-with-buffer">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CARD 3: FIBER BEHAVIOR GUIDE
+         ============================================================ -->
+    <section class="card" id="fiber-guide-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="card-icon">☰</div>
+          Fiber Behavior Quick Reference
+        </div>
+      </div>
+      <p class="card-subtitle">Understanding how different fibers behave helps you make better substitution decisions.</p>
+
+      <div class="table-wrapper">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Fiber</th>
+              <th>Elasticity</th>
+              <th>Drape</th>
+              <th>Care</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Wool</strong></td>
+              <td>High</td>
+              <td>Medium</td>
+              <td>Hand wash</td>
+              <td>Garments, socks</td>
+            </tr>
+            <tr>
+              <td><strong>Merino Wool</strong></td>
+              <td>High</td>
+              <td>Medium-High</td>
+              <td>Hand/machine</td>
+              <td>Everything</td>
+            </tr>
+            <tr>
+              <td><strong>Alpaca</strong></td>
+              <td>Low-Medium</td>
+              <td>High</td>
+              <td>Hand wash</td>
+              <td>Shawls, accessories</td>
+            </tr>
+            <tr>
+              <td><strong>Cashmere</strong></td>
+              <td>Low</td>
+              <td>Very High</td>
+              <td>Hand wash</td>
+              <td>Luxury garments</td>
+            </tr>
+            <tr>
+              <td><strong>Cotton</strong></td>
+              <td>None</td>
+              <td>Heavy</td>
+              <td>Machine wash</td>
+              <td>Summer garments, dishcloths</td>
+            </tr>
+            <tr>
+              <td><strong>Linen</strong></td>
+              <td>None</td>
+              <td>Crisp</td>
+              <td>Machine wash</td>
+              <td>Summer garments, bags</td>
+            </tr>
+            <tr>
+              <td><strong>Acrylic</strong></td>
+              <td>Low</td>
+              <td>Varies</td>
+              <td>Machine wash</td>
+              <td>Blankets, toys</td>
+            </tr>
+            <tr>
+              <td><strong>Nylon</strong></td>
+              <td>Medium</td>
+              <td>Low</td>
+              <td>Machine wash</td>
+              <td>Sock yarn blends</td>
+            </tr>
+            <tr>
+              <td><strong>Silk</strong></td>
+              <td>Low</td>
+              <td>Very High</td>
+              <td>Hand wash</td>
+              <td>Shawls, luxury blends</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Elasticity matters most for fitted garments. High-drape fibers (alpaca, silk) work better for shawls and loose-fitting pieces than structured sweaters.</p>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2025 StitchScale
+      <span class="sep">&middot;</span>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <span class="sep">&middot;</span>
+      <a href="/about">About</a>
+    </div>
+  </footer>
+
+  <!-- Single shared tooltip element -->
+  <div id="tooltip"></div>
+
+<!-- ================================================================
+     ALL JAVASCRIPT — is:inline prevents Astro from bundling this
+     ================================================================ -->
+<script is:inline>
+/*
+ * ================================================================
+ * STITCHSCALE — JAVASCRIPT ARCHITECTURE PLAN
+ * ================================================================
+ *
+ * All inputs read directly via getElementById inside 
+ * DOMContentLoaded. No JS outside DOMContentLoaded.
+ *
+ * Three result variables stored at callback scope level:
+ *   let compatibilityScore = null
+ *   let yardageNeeded = null  
+ *   let fiberWarning = null
+ *
+ * One main function called runCalculation() that:
+ *   1. Reads all input values fresh from the DOM
+ *   2. Calculates compatibility score
+ *   3. Calculates fiber warning
+ *   4. Calculates yardage needed
+ *   5. Updates all result sections
+ *
+ * runCalculation() is called by the Calculate button click 
+ * handler AND by input/change events on key fields so results 
+ * update live where appropriate.
+ *
+ * No browser alert() anywhere. All errors shown as inline 
+ * styled messages.
+ * ================================================================
+ */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+  /* ══════════════════════════════════════════════════════════════
+     STATE 
+     ══════════════════════════════════════════════════════════════ */
+  let compatibilityScore = null;
+  let yardageNeeded = null;
+  let fiberWarning = null;
+
+  const WEIGHTS = [
+    'Lace', 'Fingering', 'Sport', 'DK', 
+    'Worsted', 'Aran', 'Bulky', 'Super Bulky'
+  ];
+
+  /* ══════════════════════════════════════════════════════════════
+     CARD 1: YARN COMPATIBILITY CHECKER
+     ══════════════════════════════════════════════════════════════ */
+
+  function getFiberWarningData(origF, subF) {
+    if (origF === subF) {
+      return { level: 'green', text: 'Same fiber family. Behavior should be very similar.' };
+    }
+
+    const has = function(a, b) {
+      return (origF === a && subF === b) || (origF === b && subF === a);
+    };
+    const hasAny = function(a) {
+      return origF === a || subF === a;
+    };
+
+    if (has('Wool', 'Wool-Acrylic Blend')) {
+      return { level: 'yellow', text: 'Wool blends are more forgiving than pure synthetics but slightly less elastic than 100% wool. Gauge will be close but swatch carefully.' };
+    }
+    if (has('Wool', 'Alpaca / Cashmere')) {
+      return { level: 'yellow', text: 'Alpaca and cashmere have less memory than wool — your fabric will drape more and recover less after stretching. Size down needle slightly if making fitted garments.' };
+    }
+    if (has('Wool', 'Cotton / Linen / Hemp')) {
+      return { level: 'red', text: 'Critical fiber mismatch: Wool is elastic and \'forgives\' gauge differences. Cotton and linen have zero memory — every half-stitch of gauge error becomes permanent. Add 10% extra yardage and size down your needle.' };
+    }
+    if (has('Wool', 'Acrylic / Nylon')) {
+      return { level: 'yellow', text: 'Synthetic yarns don\'t breathe or block the same way as wool. Acrylic won\'t felt or bloom. The finished drape will feel different even at matching gauge.' };
+    }
+    if (has('Alpaca / Cashmere', 'Cotton / Linen / Hemp')) {
+      return { level: 'red', text: 'Very different fiber behaviors. Alpaca drapes and relaxes; cotton is stiff and heavy. Not recommended for fitted garments.' };
+    }
+    if (has('Cotton / Linen / Hemp', 'Acrylic / Nylon')) {
+      return { level: 'yellow', text: 'Both are inelastic but behave differently — acrylic has slight give while cotton has none. Gauge will be similar but drape will differ.' };
+    }
+    if (hasAny('Silk Blend')) {
+      return { level: 'yellow', text: 'Silk adds drape and sheen but reduces elasticity. Check if the original pattern relies on structure or drape before substituting.' };
+    }
+    if (hasAny('Cotton / Linen / Hemp')) {
+      return { level: 'red', text: 'Cotton and linen have zero stretch memory. If the original yarn is elastic (wool, alpaca, acrylic), your fabric will behave very differently and may not hold its shape over time.' };
+    }
+
+    // Default fallback
+    return { level: 'yellow', text: 'Different fiber families behave differently. Always swatch to check drape and elasticity.' };
+  }
+
+  function runCalculation() {
+    // 1. Read inputs
+    var origW = document.getElementById('orig-weight').value;
+    var subW = document.getElementById('sub-weight').value;
+    var origF = document.getElementById('orig-fiber').value;
+    var subF = document.getElementById('sub-fiber').value;
+    
+    var origY = parseFloat(document.getElementById('orig-yardage').value);
+    var origS = parseFloat(document.getElementById('orig-skeins').value);
+    var subY = parseFloat(document.getElementById('sub-yardage').value);
+
+    // Calculate compatibility score
+    if (origW && subW) {
+      var idx1 = WEIGHTS.indexOf(origW);
+      var idx2 = WEIGHTS.indexOf(subW);
+      var diff = Math.abs(idx1 - idx2);
+      
+      if (diff === 0) {
+        compatibilityScore = { level: 'green', title: 'Compatible — Good Substitution', desc: 'Same yarn weight means minimal adjustment needed. Your gauge should be very close.', icon: '\u2713' }; // Checkmark
+      } else if (diff === 1) {
+        compatibilityScore = { level: 'yellow', title: 'Possible — Swatch Required', desc: 'Weights are one step apart. You may need to adjust needle size. Always swatch before starting.', icon: '!' };
+      } else {
+        compatibilityScore = { level: 'red', title: 'Not Recommended — Too Different', desc: 'These weights are too far apart. The finished project will likely come out the wrong size even with needle adjustments.', icon: '\u2715' }; // X
+      }
+    } else {
+      compatibilityScore = null;
+    }
+
+    // Calculate fiber warning
+    if (origF && subF) {
+      var warnData = getFiberWarningData(origF, subF);
+      fiberWarning = {
+        level: warnData.level,
+        title: origF + ' \u2192 ' + subF,
+        desc: warnData.text
+      };
+    } else {
+      fiberWarning = null;
+    }
+
+    // Calculate yardage
+    yardageNeeded = null;
+    if (!isNaN(origY) && origY > 0 && !isNaN(origS) && origS > 0 && !isNaN(subY) && subY > 0) {
+      var total = origY * origS;
+      var skeinsNeeded = Math.ceil(total / subY);
+      
+      yardageNeeded = {
+        totalYards: total,
+        skeins: skeinsNeeded
+      };
+      
+      if (fiberWarning && fiberWarning.level === 'red') {
+        var adjusted = total * 1.10;
+        yardageNeeded.skeinsBuffer = Math.ceil(adjusted / subY);
+      }
+    }
+
+    // Update UI if we have results to show (called via button or input events if already visible)
+    var resultsArea = document.getElementById('results-area');
+    if (resultsArea.classList.contains('visible') || this.id === 'check-btn') {
+      
+      if (compatibilityScore || fiberWarning || yardageNeeded) {
+        resultsArea.classList.add('visible');
+      }
+
+      // Update Verdict Banner
+      var vBanner = document.getElementById('verdict-banner');
+      if (compatibilityScore) {
+        vBanner.className = 'verdict-banner ' + compatibilityScore.level;
+        document.getElementById('verdict-icon').textContent = compatibilityScore.icon;
+        document.getElementById('verdict-title').textContent = compatibilityScore.title;
+        document.getElementById('verdict-desc').textContent = compatibilityScore.desc;
+        vBanner.style.display = 'flex';
+      } else {
+        vBanner.style.display = 'none';
+      }
+
+      // Update Fiber Warning
+      var fWarning = document.getElementById('fiber-warning');
+      if (fiberWarning) {
+        fWarning.className = 'fiber-warning ' + fiberWarning.level;
+        document.getElementById('fiber-title').textContent = fiberWarning.title;
+        document.getElementById('fiber-desc').textContent = fiberWarning.desc;
+        fWarning.style.display = 'block';
+      } else {
+        fWarning.style.display = 'none';
+      }
+
+      // Update Yardage
+      var yPlaceholder = document.getElementById('yardage-placeholder');
+      var yResult = document.getElementById('yardage-result');
+      
+      if (yardageNeeded) {
+        yPlaceholder.style.display = 'none';
+        yResult.classList.add('visible');
+        
+        document.getElementById('total-yards-needed').textContent = yardageNeeded.totalYards;
+        document.getElementById('sub-skeins-needed').textContent = yardageNeeded.skeins;
+        
+        var bufferStat = document.getElementById('buffer-stat');
+        var yNote = document.getElementById('yardage-note');
+        
+        if (yardageNeeded.skeinsBuffer !== undefined) {
+          bufferStat.style.display = 'flex';
+          document.getElementById('sub-skeins-buffer').textContent = yardageNeeded.skeinsBuffer;
+          yNote.classList.add('visible');
+        } else {
+          bufferStat.style.display = 'none';
+          yNote.classList.remove('visible');
+        }
+      } else {
+        yResult.classList.remove('visible');
+        yPlaceholder.style.display = 'block';
+      }
+    }
+  }
+
+  // Bind events for Card 1
+  document.getElementById('check-btn').addEventListener('click', runCalculation);
+
+  ['orig-weight', 'sub-weight', 'orig-fiber', 'sub-fiber', 'orig-yardage', 'orig-skeins', 'sub-yardage'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', function() {
+        if (document.getElementById('results-area').classList.contains('visible')) {
+          runCalculation();
+        }
+      });
+      el.addEventListener('change', function() {
+        if (document.getElementById('results-area').classList.contains('visible')) {
+          runCalculation();
+        }
+      });
+    }
+  });
+
+
+  /* ══════════════════════════════════════════════════════════════
+     CARD 2: QUICK YARDAGE CALCULATOR
+     ══════════════════════════════════════════════════════════════ */
+
+  function runQuickCalc() {
+    var total = parseFloat(document.getElementById('quick-total-yards').value);
+    var sub = parseFloat(document.getElementById('quick-sub-yards').value);
+    var bufferRaw = parseFloat(document.getElementById('quick-buffer').value);
+    var buffer = isNaN(bufferRaw) ? 10 : bufferRaw;
+
+    var elExact = document.getElementById('quick-exact');
+    var elRounded = document.getElementById('quick-rounded');
+    var elBuffer = document.getElementById('quick-with-buffer');
+
+    if (!isNaN(total) && total > 0 && !isNaN(sub) && sub > 0) {
+      var exact = total / sub;
+      var rounded = Math.ceil(exact);
+      var withBuffer = Math.ceil((total * (1 + (buffer / 100))) / sub);
+
+      elExact.textContent = exact.toFixed(2).replace(/\.00$/, '');
+      elRounded.textContent = rounded;
+      elBuffer.textContent = withBuffer;
+      
+      // Update label to include percentage dynamically if valid
+      document.querySelector('#quick-with-buffer').previousElementSibling.textContent = 'With ' + buffer + '% buffer';
+    } else {
+      elExact.textContent = '\u2014';
+      elRounded.textContent = '\u2014';
+      elBuffer.textContent = '\u2014';
+      document.querySelector('#quick-with-buffer').previousElementSibling.textContent = 'With buffer';
+    }
+  }
+
+  ['quick-total-yards', 'quick-sub-yards', 'quick-buffer'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', runQuickCalc);
+    }
+  });
+
+
+  /* ══════════════════════════════════════════════════════════════
+     TOOLTIP SYSTEM
+     ══════════════════════════════════════════════════════════════ */
+
+  var tooltipEl = document.getElementById('tooltip');
+  var activeTooltipTrigger = null;
+
+  function showTooltip(trigger) {
+    var text = trigger.getAttribute('data-tooltip');
+    if (!text) return;
+
+    tooltipEl.textContent = text;
+    tooltipEl.classList.add('visible');
+    activeTooltipTrigger = trigger;
+
+    // Position: above the trigger, centered
+    var rect = trigger.getBoundingClientRect();
+
+    // Temporarily make visible offscreen to measure
+    tooltipEl.style.left = '0px';
+    tooltipEl.style.top = '0px';
+    var tRect = tooltipEl.getBoundingClientRect();
+
+    var left = rect.left + (rect.width / 2) - (tRect.width / 2);
+    var top  = rect.top - tRect.height - 10;
+
+    // If off top, show below
+    if (top < 4) {
+      top = rect.bottom + 10;
+    }
+    // Clamp horizontal
+    if (left < 8) left = 8;
+    if (left + tRect.width > window.innerWidth - 8) {
+      left = window.innerWidth - tRect.width - 8;
+    }
+
+    tooltipEl.style.left = left + 'px';
+    tooltipEl.style.top  = top + 'px';
+  }
+
+  function hideTooltip() {
+    tooltipEl.classList.remove('visible');
+    activeTooltipTrigger = null;
+  }
+
+  function initTooltips() {
+    var triggers = document.querySelectorAll('[data-tooltip]');
+    triggers.forEach(function(el) {
+      if (el._tooltipBound) return;
+      el._tooltipBound = true;
+
+      el.addEventListener('mouseenter', function() { showTooltip(el); });
+      el.addEventListener('mouseleave', function() { hideTooltip(); });
+      el.addEventListener('focus',      function() { showTooltip(el); });
+      el.addEventListener('blur',       function() { hideTooltip(); });
+      el.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (activeTooltipTrigger === el && tooltipEl.classList.contains('visible')) {
+          hideTooltip();
+        } else {
+          showTooltip(el);
+        }
+      });
+    });
+  }
+
+  // Dismiss tooltip on click elsewhere
+  document.addEventListener('click', function() { hideTooltip(); });
+
+  // Initialize tooltips
+  initTooltips();
+
+}); // end DOMContentLoaded
+</script>
+
+</body>
+</html>

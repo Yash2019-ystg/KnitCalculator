@@ -1,16 +1,29 @@
 # StitchScale — Project Documentation
 
 ## What This Project Is
-StitchScale is a free knitting & crochet pattern scaler web tool. It lets users:
+StitchScale is a free knitting & crochet pattern scaler web tool featuring multiple specialized pages:
 
-1. **Gauge Converter** — Enter pattern gauge vs. their swatch gauge to get stitch/row multipliers.
-2. **Batch Pattern Scaler** — Paste all pattern numbers, click Convert, and get every number scaled to their gauge. Supports pattern repeat rounding and border stitch offsets.
-3. **Quick Reference** — Needle/hook size converter (US ↔ UK ↔ metric), yarn weight reference, and inches ↔ cm converter.
+### 1. Knitting Gauge Calculator (Home / `index.astro`)
+- **Gauge Converter**: Calculates stitch and row multipliers by comparing pattern gauge vs. personal swatch gauge.
+- **Batch Pattern Scaler**: Paste all pattern numbers, select a scale mode (stitches/rows), add optional repeats or border stitches, and get every number scaled instantly.
+- **Quick Reference**: Includes a US ↔ UK ↔ metric needle size converter, a yarn weight reference table, and a quick inches ↔ cm length converter.
+
+### 2. Yarn Substitution Calculator (`/yarn-substitution`)
+- **Yarn Compatibility Checker**: Enter original and substitute yarn details (weight, fiber, yardage) to receive an instant compatibility verdict and fiber behavior warnings.
+- **Yardage Calculator**: Calculates total yards needed based on original pattern requirements, computes how many substitute skeins to buy, and includes a recommended 10% buffer.
+- **Quick Yardage Estimator**: Standalone calculator for exact skein counts and custom buffer percentages.
+- **Fiber Behavior Guide**: Reference table explaining elasticity, drape, care, and best uses for common yarn fibers.
+
+### 3. Crochet Gauge Calculator (`/crochet-gauge`)
+- **Crochet Gauge Converter**: Calculates multipliers tailored for crochet pattern gauges.
+- **Batch Pattern Scaler (Crochet)**: Scales crochet numbers in bulk, with optional border single crochet offset.
+- **Quick Reference**: Features a Crochet Hook Size converter (US letter sizes to metric/UK) and a Crochet Stitch Abbreviations dictionary (US vs. UK terms with descriptions).
+- **Stitch Height Reference**: Detailed table explaining typical row gauge heights for common crochet stitches and tips on hook adjustment.
 
 ## Architecture (Rebuilt 2025-07-01)
-The entire app lives in **one file**: `src/pages/index.astro`.
+The app is built as a multi-page static site using Astro.
 
-### Why a single file?
+### Why pure static HTML/JS?
 The previous version had the JS in a standard Astro `<script>` tag. Astro's build system extracted it into an external module file (`type="module"`), which caused a critical bug: Astro's HMR and module processing could detach cached DOM element references, so `document.getElementById()` returned stale elements whose `.value` was always `""`. 
 
 ### How the rebuild avoids that bug
@@ -73,11 +86,13 @@ Input: 96, 42, 20, 18, 36
 ```
 
 ## File structure
-```
-src/pages/index.astro   ← The only important file (full page)
-verify-math.cjs         ← Node.js script to verify conversion math
-public/favicon.ico      ← Site favicon
-public/favicon.svg      ← SVG favicon
+```text
+src/pages/index.astro             ← Home (Knitting Gauge)
+src/pages/yarn-substitution.astro ← Yarn Substitution Calculator
+src/pages/crochet-gauge.astro     ← Crochet Gauge Calculator
+verify-math.cjs                   ← Node.js script to verify conversion math
+public/favicon.ico                ← Site favicon
+public/favicon.svg                ← SVG favicon
 ```
 
 ## Running locally

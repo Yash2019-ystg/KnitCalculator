@@ -1,0 +1,729 @@
+---
+// StitchScale — How to Measure Gauge Guide
+// No Astro components, no islands, no hydration, no client directives.
+// All CSS and JS are marked is:inline so Astro passes them through untouched.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Measure Knitting & Crochet Gauge — Complete Guide | StitchScale</title>
+  <meta name="description" content="Learn how to measure knitting and crochet gauge correctly. Step-by-step guide covering swatch making, blocking, measuring, and what to do when gauge doesn't match.">
+  <meta name="keywords" content="how to measure knitting gauge, how to check crochet gauge, gauge swatch tutorial, knitting gauge guide, what is knitting gauge">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style is:inline>
+/* ================================================================
+   RESET & BASE
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #FAFAF8;
+  color: #1A1A1A;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================================================================
+   LAYOUT
+   ================================================================ */
+.container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+/* ================================================================
+   HEADER
+   ================================================================ */
+.site-header { text-align: center; padding: 40px 0 28px; }
+.site-header h1 {
+  font-size: 34px; font-weight: 700; color: #2D6A4F;
+  letter-spacing: -0.5px;
+}
+.site-header p { color: #999; font-size: 14px; margin-top: 4px; font-weight: 400; }
+
+/* ================================================================
+   CONTENT STYLES
+   ================================================================ */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.03);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #333333;
+  margin-bottom: 16px;
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
+.card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 16px;
+}
+.card a:not(.btn-outline):not(.btn-filled) {
+  color: #2D6A4F;
+  font-weight: 500;
+  text-decoration: none;
+}
+.card a:not(.btn-outline):not(.btn-filled):hover {
+  text-decoration: underline;
+}
+
+/* ================================================================
+   CALLOUTS
+   ================================================================ */
+.callout {
+  padding: 16px;
+  border-radius: 8px;
+  margin: 16px 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #333333;
+}
+.callout.green {
+  background: #EAF3DE;
+  border-left: 3px solid #2D6A4F;
+}
+.callout.yellow {
+  background: #FAEEDA;
+  border-left: 3px solid #E07A00;
+}
+.callout.red {
+  background: #FCEBEB;
+  border-left: 3px solid #C0392B;
+}
+
+/* ================================================================
+   SPECIFIC CARD STYLES
+   ================================================================ */
+/* CARD 1: Hero */
+.hero-h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.hero-subtitle {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+.stat-boxes {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-box {
+  flex: 1;
+  background: linear-gradient(135deg, #F0FAF0 0%, #E8F5E9 100%);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+.stat-val {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2D6A4F;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #666;
+  text-transform: uppercase;
+}
+.btn-row {
+  display: flex;
+  gap: 16px;
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: 2px solid #2D6A4F;
+  background: #fff;
+  color: #2D6A4F;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none !important;
+  transition: background 0.2s, color 0.2s;
+  flex: 1;
+  text-align: center;
+}
+.btn-outline:hover {
+  background: #2D6A4F;
+  color: #fff;
+}
+.btn-filled {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  background: #2D6A4F;
+  color: #fff;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none !important;
+  border: none;
+  transition: background 0.2s;
+  margin-top: 12px;
+}
+.btn-filled:hover {
+  background: #245A42;
+  color: #fff;
+}
+
+/* CARD 3: Checklist */
+.checklist {
+  list-style: none;
+  margin-bottom: 16px;
+}
+.checklist li {
+  position: relative;
+  padding-left: 28px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: #333333;
+}
+.checklist li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #2D6A4F;
+  font-weight: bold;
+}
+
+/* CARD 4 & 5: Numbered steps */
+.step-item {
+  display: flex;
+  margin-bottom: 20px;
+}
+.step-number {
+  font-size: 32px;
+  font-weight: 700;
+  color: #2D6A4F;
+  margin-right: 16px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.step-content strong {
+  display: block;
+  font-size: 16px;
+  color: #1A1A1A;
+  margin-bottom: 4px;
+}
+.step-content p {
+  margin-bottom: 0;
+}
+
+/* CARD 6: Mistake blocks */
+.mistake-block {
+  border-left: 3px solid #E07A00;
+  margin-bottom: 16px;
+  border-radius: 0 8px 8px 0;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.mistake-header {
+  background: #FEF3E2;
+  padding: 10px 16px;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+.mistake-body {
+  background: #fff;
+  padding: 12px 16px;
+  font-size: 15px;
+  color: #333333;
+}
+
+/* CARD 7: Scenarios */
+.scenarios {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.scenario-card {
+  flex: 1;
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.scenario-card.blue { background: #E3F2FD; }
+.scenario-card.orange { background: #FFF3E0; }
+.scenario-card.green { background: #E8F5E9; }
+.scenario-icon {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.scenario-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 8px;
+}
+.scenario-card p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+.scenario-card .btn-filled {
+  margin-top: auto;
+  align-self: flex-start;
+  font-size: 14px;
+  padding: 10px 16px;
+}
+
+/* CARD 8: Interactive Tool */
+.checker-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.col-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #2D6A4F;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #E8F5E9;
+}
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #888;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  background: #fff;
+  color: #1A1A1A;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input:focus {
+  outline: none; border-color: #2D6A4F;
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+}
+
+.checker-result {
+  display: none;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #E0E0E0;
+}
+.checker-result.visible {
+  display: block;
+}
+.result-banner {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.result-banner.green { background: #EAF3DE; color: #2D6A4F; border: 1px solid #C8E6C9; }
+.result-banner.yellow { background: #FAEEDA; color: #B36200; border: 1px solid #FFECB3; }
+.result-banner.red { background: #FCEBEB; color: #C0392B; border: 1px solid #FFCDD2; }
+.result-stats {
+  margin-bottom: 16px;
+  font-size: 15px;
+  color: #333333;
+}
+.result-stats p { margin-bottom: 4px !important; }
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+.site-footer {
+  text-align: center;
+  padding: 32px 0 40px;
+  font-size: 13px;
+  color: #BBB;
+}
+.site-footer a { color: #2D6A4F; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer .sep { margin: 0 8px; }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 768px) {
+  .stat-boxes { flex-direction: column; gap: 12px; }
+  .btn-row { flex-direction: column; gap: 8px; }
+  .scenarios { flex-direction: column; gap: 16px; }
+  .checker-grid { grid-template-columns: 1fr; gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container">
+      <h1>StitchScale</h1>
+      <p>Knitting &amp; Crochet Pattern Tools</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- CARD 1: HERO / INTRO -->
+    <section class="card">
+      <h1 class="hero-h1">How to Measure Knitting &amp; Crochet Gauge (Complete Beginner Guide)</h1>
+      <p class="hero-subtitle">Gauge is the single most important step most crafters skip. This guide explains what gauge is, how to measure it accurately, and exactly what to do when your numbers don't match the pattern.</p>
+      
+      <div class="stat-boxes">
+        <div class="stat-box">
+          <div class="stat-val">5 min</div>
+          <div class="stat-label">Time to measure</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">1</div>
+          <div class="stat-label">Swatch needed</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">0</div>
+          <div class="stat-label">Math required (we do it)</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <a href="/" class="btn-outline">Use the Gauge Calculator &rarr;</a>
+        <a href="/crochet-gauge" class="btn-outline">Crochet Version &rarr;</a>
+      </div>
+    </section>
+
+    <!-- CARD 2: WHAT IS GAUGE -->
+    <section class="card">
+      <h2>What is Gauge?</h2>
+      <p>Gauge (also called tension in UK patterns) is a measurement of how many stitches and rows fit into a specific area of fabric — usually 4 inches or 10 cm square. Every pattern is written assuming you'll produce a specific gauge. If yours is different, your finished project will come out a different size than intended.</p>
+      <p>A gauge note in a pattern looks like this: "20 sts and 28 rows = 4 inches in stockinette on US 7 needles." This tells you the designer got 20 stitches across and 28 rows down when they measured a 4-inch square of their knitting.</p>
+      <p>If you knit more stitches per inch than the pattern (tighter tension), your project will come out smaller. If you knit fewer stitches per inch (looser tension), it will come out larger. For a sweater, being off by even half a stitch per inch can mean a difference of 2-3 inches in the finished chest measurement.</p>
+      
+      <div class="callout green">
+        Gauge matters more for fitted garments (sweaters, socks, gloves) than for accessories (scarves, blankets) where exact sizing is less critical.
+      </div>
+      
+      <p>Need to convert your pattern numbers? Use our <a href="/">Gauge Calculator</a>.</p>
+    </section>
+
+    <!-- CARD 3: WHAT YOU NEED -->
+    <section class="card">
+      <h2>What You Need Before You Start</h2>
+      <ul class="checklist">
+        <li>Your yarn (the exact yarn you'll use for the project)</li>
+        <li>Your needles or hook (same size as pattern specifies)</li>
+        <li>A ruler or tape measure</li>
+        <li>A pen or two pins (to mark measurements)</li>
+        <li>15-20 minutes</li>
+      </ul>
+      
+      <div class="callout yellow">
+        Always use the SAME yarn and needle/hook you plan to use for the actual project. Swatching with different materials gives meaningless results.
+      </div>
+      
+      <p>If you need to check yarn compatibility, try our <a href="/yarn-substitution">Yarn Substitution Calculator</a>.</p>
+    </section>
+
+    <!-- CARD 4: HOW TO MAKE YOUR SWATCH -->
+    <section class="card">
+      <h2>How to Make Your Gauge Swatch</h2>
+      
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <strong>Cast on enough stitches</strong>
+          <p>Cast on at least 20-30 stitches (knitting) or chain 20-25 (crochet). You need a swatch at least 6 inches wide — wider than the 4 inches you'll measure, because edge stitches are always uneven and will skew your count.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <strong>Work in the pattern stitch</strong>
+          <p>Work in the same stitch the pattern uses. If your pattern is in stockinette, work stockinette. If it's in double crochet, work double crochet. Different stitches produce completely different gauges even with the same yarn and needle size.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <strong>Work enough rows</strong>
+          <p>Work until your swatch is at least 6 inches tall — again, taller than the 4 inches you'll measure. Cast off or fasten off.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <strong>Block your swatch</strong>
+          <p>This is the step most people skip — and it's the most important one. Wash and block your swatch exactly the way you plan to care for the finished project. Yarn can change dramatically after washing — wool often relaxes and grows, acrylic stays almost the same, cotton can shrink slightly.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <strong>Let it dry flat</strong>
+          <p>Let the swatch dry completely before measuring. Measuring a wet or damp swatch gives inaccurate results.</p>
+        </div>
+      </div>
+      
+      <div class="callout red">
+        Never measure at the edge of your swatch. Edge stitches are always tighter or looser than the body of the fabric. Always measure in the CENTER of your swatch.
+      </div>
+      
+      <p>If you're making a crochet project, don't forget to check our <a href="/crochet-gauge">Crochet Gauge Tool</a> for specific hook advice.</p>
+    </section>
+
+    <!-- CARD 5: HOW TO MEASURE CORRECTLY -->
+    <section class="card">
+      <h2>How to Measure Your Swatch</h2>
+      
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <strong>Lay swatch flat</strong>
+          <p>Place your blocked swatch on a flat surface without stretching it. Don't hold it up or measure it while it hangs — gravity will distort the measurement.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <strong>Place your ruler horizontally</strong>
+          <p>Lay your ruler or tape measure across the CENTER of the swatch horizontally. Don't measure from edge to edge.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <strong>Count stitches over 4 inches</strong>
+          <p>Place a pin or mark at any point, then count how many stitches fit across the next 4 inches. Count half stitches too — if you count 20.5 stitches, record 20.5, not 20. This precision matters.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <strong>Count rows over 4 inches</strong>
+          <p>Rotate your ruler vertically and count how many rows fit within 4 inches, measured in the center of the swatch.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <strong>Write both numbers down</strong>
+          <p>You now have your stitch gauge (e.g. 22 stitches per 4 inches) and your row gauge (e.g. 30 rows per 4 inches). These are the numbers you'll enter into the gauge calculator.</p>
+        </div>
+      </div>
+      
+      <div class="callout green">
+        <p>Measured your gauge? Enter your numbers into our free gauge calculator to instantly convert your entire pattern.</p>
+        <a href="/" class="btn-filled">Open Gauge Calculator &rarr;</a>
+      </div>
+    </section>
+
+    <!-- CARD 6: COMMON MISTAKES -->
+    <section class="card">
+      <h2>Common Mistakes (and How to Fix Them)</h2>
+      
+      <div class="mistake-block">
+        <div class="mistake-header">Mistake 1 — Not blocking before measuring</div>
+        <div class="mistake-body">Always block first. An unblocked wool swatch can be up to 15% smaller than its blocked size.</div>
+      </div>
+      <div class="mistake-block">
+        <div class="mistake-header">Mistake 2 — Measuring at the edge</div>
+        <div class="mistake-body">Move your ruler to the center of the swatch. Edges are always distorted.</div>
+      </div>
+      <div class="mistake-block">
+        <div class="mistake-header">Mistake 3 — Measuring while the swatch is wet</div>
+        <div class="mistake-body">Let it dry completely. Wet yarn is stretched and will give a larger measurement than dry.</div>
+      </div>
+      <div class="mistake-block">
+        <div class="mistake-header">Mistake 4 — Rounding half stitches away</div>
+        <div class="mistake-body">Count 0.5 stitches accurately. Half a stitch per inch becomes 2 extra inches in a 36-inch sweater body.</div>
+      </div>
+      <div class="mistake-block">
+        <div class="mistake-header">Mistake 5 — Swatching in a different stitch</div>
+        <div class="mistake-body">Your gauge in stockinette is different from your gauge in seed stitch or ribbing. Always swatch in the main stitch of your project.</div>
+      </div>
+      <div class="mistake-block">
+        <div class="mistake-header">Mistake 6 — Only checking stitch gauge, ignoring row gauge</div>
+        <div class="mistake-body">Row gauge matters for sleeve length, yoke depth, and any measurement worked in rows rather than to a specific length. Check both.</div>
+      </div>
+      
+      <p>For more detailed yarn and fiber differences, visit our <a href="/yarn-substitution">Yarn Substitution Guide</a>.</p>
+    </section>
+
+    <!-- CARD 7: WHAT TO DO WHEN GAUGE DOESN'T MATCH -->
+    <section class="card">
+      <h2>What To Do When Your Gauge Doesn't Match</h2>
+      
+      <div class="scenarios">
+        <div class="scenario-card blue">
+          <div class="scenario-icon">&rarr;</div>
+          <h3>Your gauge is too tight</h3>
+          <p>You're getting MORE stitches per inch than the pattern. Try going up one needle/hook size and swatching again.</p>
+        </div>
+        <div class="scenario-card orange">
+          <div class="scenario-icon">&larr;</div>
+          <h3>Your gauge is too loose</h3>
+          <p>You're getting FEWER stitches per inch than the pattern. Try going down one needle/hook size and swatching again.</p>
+        </div>
+        <div class="scenario-card green">
+          <div class="scenario-icon">&#128290;</div>
+          <h3>Your gauge is close but not exact</h3>
+          <p>If you can't match gauge by changing needle size, use our pattern scaler to mathematically adjust every stitch count in your pattern to match your actual gauge.</p>
+          <a href="/" class="btn-filled">Use Pattern Scaler &rarr;</a>
+        </div>
+      </div>
+      
+      <p>For fitted garments, always try to match gauge exactly before starting. For accessories, being within half a stitch per inch is usually acceptable. Alternatively, you can always scale the pattern using our <a href="/">Gauge Calculator</a>.</p>
+    </section>
+
+    <!-- CARD 8: MINI GAUGE CHECKER (INTERACTIVE) -->
+    <section class="card" id="mini-checker">
+      <h2>Quick Gauge Checker</h2>
+      <p style="margin-bottom: 24px; color: #666; font-size: 14px;">Enter your numbers and see instantly if your gauge matches your pattern.</p>
+      
+      <div class="checker-grid">
+        <div>
+          <div class="col-label">Pattern Gauge</div>
+          <div class="form-group">
+            <label class="form-label" for="guide-pattern-st">STITCHES PER 4 INCHES</label>
+            <input type="number" id="guide-pattern-st" placeholder="e.g. 20" step="any" min="0" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="guide-pattern-rows">ROWS PER 4 INCHES</label>
+            <input type="number" id="guide-pattern-rows" placeholder="e.g. 28" step="any" min="0" autocomplete="off">
+          </div>
+        </div>
+        <div>
+          <div class="col-label">Your Gauge</div>
+          <div class="form-group">
+            <label class="form-label" for="guide-your-st">STITCHES PER 4 INCHES</label>
+            <input type="number" id="guide-your-st" placeholder="e.g. 22" step="any" min="0" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="guide-your-rows">ROWS PER 4 INCHES</label>
+            <input type="number" id="guide-your-rows" placeholder="e.g. 30" step="any" min="0" autocomplete="off">
+          </div>
+        </div>
+      </div>
+      
+      <div class="checker-result" id="checker-result">
+        <div class="result-banner" id="result-banner"></div>
+        <div class="result-stats">
+          <p id="result-mult"></p>
+          <p id="result-per-100"></p>
+        </div>
+        <a href="/" id="result-cta" class="btn-filled">Open Full Calculator &rarr;</a>
+      </div>
+      
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2025 StitchScale
+      <span class="sep">&middot;</span>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <span class="sep">&middot;</span>
+      <a href="/about">About</a>
+    </div>
+  </footer>
+
+<script is:inline>
+document.addEventListener('DOMContentLoaded', function() {
+  function checkGauge() {
+    var pSt = parseFloat(document.getElementById('guide-pattern-st').value);
+    var pRw = parseFloat(document.getElementById('guide-pattern-rows').value);
+    var ySt = parseFloat(document.getElementById('guide-your-st').value);
+    var yRw = parseFloat(document.getElementById('guide-your-rows').value);
+    
+    var resultEl = document.getElementById('checker-result');
+    
+    if (isNaN(pSt) || isNaN(pRw) || isNaN(ySt) || isNaN(yRw) || pSt <= 0 || pRw <= 0 || ySt <= 0 || yRw <= 0) {
+      resultEl.classList.remove('visible');
+      return;
+    }
+    
+    var stitchMult = pSt / ySt;
+    var rowMult = pRw / yRw;
+    
+    var banner = document.getElementById('result-banner');
+    var cta = document.getElementById('result-cta');
+    
+    banner.className = 'result-banner';
+    
+    if (stitchMult === 1.0 && rowMult === 1.0) {
+      banner.classList.add('green');
+      banner.textContent = "Perfect match! Your gauge matches the pattern exactly.";
+      cta.className = "btn-outline";
+      cta.textContent = "Open Full Calculator →";
+    } else if (stitchMult >= 0.95 && stitchMult <= 1.05 && rowMult >= 0.95 && rowMult <= 1.05) {
+      banner.classList.add('yellow');
+      banner.textContent = "Very close — within 5%. Acceptable for most accessories.";
+      cta.className = "btn-outline";
+      cta.textContent = "Open Full Calculator →";
+    } else {
+      banner.classList.add('red');
+      banner.textContent = "Gauge mismatch detected. Use the pattern scaler to adjust your numbers.";
+      cta.className = "btn-filled";
+      cta.textContent = "Adjust My Pattern →";
+    }
+    
+    document.getElementById('result-mult').textContent = "Stitch multiplier: " + stitchMult.toFixed(3);
+    document.getElementById('result-per-100').textContent = "For every 100 stitches in pattern, you need " + Math.round(100 * stitchMult) + " stitches";
+    
+    resultEl.classList.add('visible');
+  }
+  
+  var inputs = ['guide-pattern-st', 'guide-pattern-rows', 'guide-your-st', 'guide-your-rows'];
+  for (var i = 0; i < inputs.length; i++) {
+    document.getElementById(inputs[i]).addEventListener('input', checkGauge);
+  }
+});
+</script>
+
+</body>
+</html>
