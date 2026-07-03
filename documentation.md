@@ -20,6 +20,13 @@ StitchScale is a free knitting & crochet pattern scaler web tool featuring multi
 - **Quick Reference**: Features a Crochet Hook Size converter (US letter sizes to metric/UK) and a Crochet Stitch Abbreviations dictionary (US vs. UK terms with descriptions).
 - **Stitch Height Reference**: Detailed table explaining typical row gauge heights for common crochet stitches and tips on hook adjustment.
 
+### 4. Pattern Size Calculator (`/pattern-size-calculator`)
+- **Gauge Input & Construction Warning**: Compares pattern gauge vs. swatch gauge (stitches + rows per 4 inches) and calculates stitch/row multipliers. Includes a **construction type warning system** — the page's key differentiator — that evaluates whether simple proportional scaling is safe for the selected garment type (straight, raglan, set-in, bias, modular, circular yoke, or other) and shows a green/yellow/red safety banner.
+- **Batch Measurements Scaler**: Dynamic table pre-populated with 8 common garment measurements (chest, body length, sleeve length, etc.). Each row has a name, original value, type selector (stitch or row), and auto-calculated scaled value. Users can add/delete rows and copy all results to clipboard.
+- **Quick Single Measurement**: Live-updating single measurement converter — enter a value, pick stitch or row type, see the scaled result instantly.
+- **Gauge Difference Check**: Unique feature that flags when stitch and row multipliers diverge significantly. Shows percentage difference with color-coded thresholds (<3% green, 3–8% yellow, >8% red) and displays exact width/length scale percentages. Hidden until both multipliers are calculated.
+- **What This Tool Cannot Do**: Honest limitations section covering raglan shaping math, set-in sleeve caps, stitch pattern repeats, and proportion guarantees when gauge ratios differ.
+
 ## Architecture (Rebuilt 2025-07-01)
 The app is built as a multi-page static site using Astro.
 
@@ -33,7 +40,7 @@ The previous version had the JS in a standard Astro `<script>` tag. Astro's buil
 - **Fresh DOM reads** — `updateGauge()` reads inputs via `document.getElementById()` every time it's called. No cached element references.
 - **Zero framework hydration** — No islands, no client directives, no component lifecycle.
 
-### Data flow
+### Data flow — Home / Crochet Gauge / Yarn Substitution
 ```
 User types in gauge inputs
   → 'input' event fires
@@ -47,6 +54,31 @@ User clicks "Convert All Numbers"
   → If null → inline error message (never alert())
   → Parses textarea, applies math, renders results table
   → Calls initTooltips() to bind tooltip events on new icons
+```
+
+### Data flow — Pattern Size Calculator
+```
+User types in any of 4 gauge inputs
+  → 'input' event fires
+  → updateGauge() reads all 4 fields by ID, calculates multipliers
+  → Cascades: scaleAllMeasurements() + updateSingleCalc() + updateGaugeDiff()
+  → If both multipliers set: checkConstruction() re-evaluates safety banner
+
+User changes construction type dropdown
+  → 'change' event fires
+  → checkConstruction() evaluates value, shows green/yellow/red banner
+
+User types in measurement table row
+  → 'input' event fires on that row's number input
+  → scaleRow() applies the correct multiplier (stitch or row) to that row
+
+User types in single measurement input
+  → 'input' event fires
+  → updateSingleCalc() applies multiplier, updates result display
+
+Gauge difference card
+  → Hidden when either multiplier is null
+  → Shown when both are set, with color threshold: <3% / 3–8% / >8%
 ```
 
 ### Key implementation details
@@ -69,7 +101,9 @@ For each number to convert:
   4. If border stitches set: add (border × 2) back
 ```
 
-## Test case (verified ✓)
+## Test cases (verified ✓)
+
+### Batch Pattern Scaler (Home page)
 ```
 Pattern: 20 stitches / 28 rows per 4 inches
 Your:    22 stitches / 30 rows per 4 inches
@@ -85,14 +119,45 @@ Input: 96, 42, 20, 18, 36
 36 → 36 (29.1) ✓
 ```
 
+### Pattern Size Calculator
+```
+Pattern: 20 stitches / 28 rows per 4 inches
+Your:    22 stitches / 30 rows per 4 inches
+→ stitchMultiplier = 20/22 = 0.909, rowMultiplier = 28/30 = 0.933
+
+Measurements scaler:
+  Chest circumference (stitch): 40 × 0.909 = 36.36 ✓
+  Body length (row):            24 × 0.933 = 22.39 ✓
+
+Single measurement:
+  36 (stitch): 36 × 0.909 = 32.72 ✓
+
+Gauge difference:
+  diff = |0.909 − 0.933| / ((0.909 + 0.933) / 2) × 100
+       = 0.024 / 0.921 × 100 = 2.6%
+  → GREEN box (< 3%) ✓
+  Width scale: 90.9%, Length scale: 93.3% ✓
+
+Construction warnings:
+  "Straight"      → GREEN  "Safe to Scale" ✓
+  "Raglan"        → YELLOW "Scale With Caution" ✓
+  "Circular yoke" → YELLOW "Scale With Caution" ✓
+  "Set-in"        → RED    "Not Recommended" ✓
+  "Bias"          → RED    "Not Recommended" ✓
+  "Modular"       → RED    "Not Recommended" ✓
+  "Other"         → YELLOW "Check Your Pattern First" ✓
+  (none selected) → hidden ✓
+```
+
 ## File structure
 ```text
-src/pages/index.astro             ← Home (Knitting Gauge)
-src/pages/yarn-substitution.astro ← Yarn Substitution Calculator
-src/pages/crochet-gauge.astro     ← Crochet Gauge Calculator
-verify-math.cjs                   ← Node.js script to verify conversion math
-public/favicon.ico                ← Site favicon
-public/favicon.svg                ← SVG favicon
+src/pages/index.astro                    ← Home (Knitting Gauge)
+src/pages/yarn-substitution.astro        ← Yarn Substitution Calculator
+src/pages/crochet-gauge.astro            ← Crochet Gauge Calculator
+src/pages/pattern-size-calculator.astro  ← Pattern Size Calculator
+verify-math.cjs                          ← Node.js script to verify conversion math
+public/favicon.ico                       ← Site favicon
+public/favicon.svg                       ← SVG favicon
 ```
 
 ## Running locally

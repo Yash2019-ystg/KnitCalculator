@@ -361,6 +361,31 @@ input:focus {
 }
 .result-stats p { margin-bottom: 4px !important; }
 
+.result-stats p { margin-bottom: 4px !important; }
+
+/* ================================================================
+   RAGLAN TABLE
+   ================================================================ */
+.raglan-table-wrap {
+  overflow-x: auto; margin-top: 16px; border-radius: 8px;
+  border: 1px solid #F0F0F0; margin-bottom: 16px;
+}
+.raglan-table {
+  width: 100%; border-collapse: collapse; min-width: 420px; text-align: left;
+}
+.raglan-table th {
+  background: #2D6A4F; color: #fff;
+  font-size: 12px; font-weight: 600; padding: 12px 16px;
+  text-transform: uppercase;
+}
+.raglan-table td {
+  padding: 12px 16px; border-bottom: 1px solid #F0F0F0;
+  font-size: 13px; color: #333;
+}
+.raglan-table tbody tr:nth-child(even) { background: #FAFAF8; }
+.raglan-table tbody tr:nth-child(odd) { background: #FFFFFF; }
+.raglan-table tbody tr:last-child td { border-bottom: none; }
+
 /* ================================================================
    FOOTER
    ================================================================ */
@@ -614,6 +639,160 @@ input:focus {
       </div>
       
       <p>For fitted garments, always try to match gauge exactly before starting. For accessories, being within half a stitch per inch is usually acceptable. Alternatively, you can always scale the pattern using our <a href="/">Gauge Calculator</a>.</p>
+    </section>
+
+    <!-- NEW CARD: RAGLAN ADJUSTMENT -->
+    <section class="card">
+      <h2>How to Adjust a Raglan Knitting Pattern</h2>
+      <p>Raglan sweaters are one of the most popular construction types for hand knitters — worked from the top down or bottom up, they have distinctive diagonal seam lines running from neck to underarm. Adjusting a raglan for a different gauge requires understanding which parts of the pattern scale simply and which parts need separate recalculation.</p>
+      
+      <h3 style="font-size: 16px; font-weight: 600; color: #1A1A1A; margin-bottom: 12px; margin-top: 24px;">Why Raglan is Different From Straight Knitting</h3>
+      <p>A straight sweater worked top-down or bottom-up scales proportionally — every stitch count and row count can be multiplied by the same gauge ratio. Raglan construction adds a complication: the diagonal raglan lines are shaped by increase or decrease rows worked at specific intervals. The angle of that diagonal depends on BOTH your stitch gauge and your row gauge simultaneously. If your stitch gauge changed by 10% but your row gauge only changed by 5%, the raglan angle will be different in your version than in the original — even if every other measurement is correct.</p>
+      
+      <div class="callout yellow">
+        This is why most knitting teachers say raglan adjustments are 'advanced' — it's not that the math is harder, it's that two different scaling ratios interact with each other in the yoke.
+      </div>
+      
+      <h3 style="font-size: 16px; font-weight: 600; color: #1A1A1A; margin-bottom: 12px; margin-top: 24px;">Parts of a Raglan You Can Scale Directly</h3>
+      <p>Not everything in a raglan pattern requires complex math. These sections scale the same way as any straight knitting:</p>
+      
+      <ul class="checklist">
+        <li>Body circumference (stitch measurement — multiply by stitch multiplier)</li>
+        <li>Body length below underarm (row measurement — multiply by row multiplier)</li>
+        <li>Sleeve length below underarm (row measurement)</li>
+        <li>Cuff circumference (stitch measurement)</li>
+        <li>Neck circumference (stitch measurement)</li>
+        <li>Sleeve width at underarm (stitch measurement)</li>
+      </ul>
+      
+      <div class="callout green">
+        <p>For these measurements, use our Pattern Size Calculator which handles proportional scaling for straight sections.</p>
+        <a href="/pattern-size-calculator" class="btn-outline" style="margin-top: 10px;">Open Pattern Size Calculator &rarr;</a>
+      </div>
+      
+      <h3 style="font-size: 16px; font-weight: 600; color: #1A1A1A; margin-bottom: 12px; margin-top: 24px;">Parts of a Raglan That Need Special Attention</h3>
+      <p>These sections of a raglan pattern cannot be scaled with simple multiplication:</p>
+      
+      <div class="mistake-block">
+        <div class="mistake-header">Raglan Depth (yoke depth)</div>
+        <div class="mistake-body">The number of rows in the raglan section determines how deep the yoke sits. Simply multiplying by your row multiplier may give you the correct length, but the number of increase rows must also divide evenly into the total rows. Check that your scaled row count still accommodates the same number of increase pairs.</div>
+      </div>
+      
+      <div class="mistake-block">
+        <div class="mistake-header">Increase Row Frequency</div>
+        <div class="mistake-body">Most raglan patterns say 'increase every right-side row' or 'increase every other row.' If your row gauge is significantly different, you may need to change this frequency. For example: if the pattern increases every 2 rows but your row gauge is much tighter, you might need to increase every 3 rows to achieve the same diagonal angle.</div>
+      </div>
+      
+      <div class="mistake-block">
+        <div class="mistake-header">Total Number of Increases</div>
+        <div class="mistake-body">The number of raglan increases determines how many stitches you end up with at the underarm. This number is driven by your chest circumference stitch count minus your neck stitch count, divided by 4 (one increase pair per raglan seam, times 4 seams). If you've scaled your chest and neck stitch counts, recalculate your total increase count from those new numbers — don't multiply the original increase count by your multiplier.</div>
+      </div>
+      
+      <div class="mistake-block">
+        <div class="mistake-header">Sleeve Stitches at Underarm</div>
+        <div class="mistake-body">The stitches placed on hold at the underarm for sleeves must match your scaled sleeve circumference. Confirm that your scaled sleeve stitch count divided by 2 gives a reasonable underarm hold number — usually 8-12 stitches for a fitted sleeve.</div>
+      </div>
+      
+      <h3 style="font-size: 16px; font-weight: 600; color: #1A1A1A; margin-bottom: 16px; margin-top: 24px;">Recommended Process for Adjusting a Raglan</h3>
+      
+      <div class="step-item">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <p>Calculate your gauge multipliers using the Gauge Calculator. Note both your stitch multiplier AND your row multiplier separately — you will use both.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <p>Scale your finished measurements first (chest, body length, sleeve length, neck width) using the Pattern Size Calculator.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <p>Convert your scaled measurements back to stitch and row counts using your gauge:<br>
+          stitches = measurement in inches &times; your stitches per inch.<br>
+          rows = measurement in inches &times; your rows per inch.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <p>Recalculate your total raglan increases from your new stitch counts:<br>
+          total increases per seam = (chest sts - neck sts) &divide; 8.<br>
+          <span style="font-size: 13px; color: #666;">(Dividing by 8 accounts for 4 seam lines &times; 2 increases per seam per increase row.)</span></p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <p>Determine your increase frequency:<br>
+          increase rows needed = total increases per seam.<br>
+          Total raglan rows available = raglan depth &times; your rows per inch.<br>
+          Increase every X rows where X = total raglan rows &divide; increase rows needed, rounded to nearest whole number.</p>
+        </div>
+      </div>
+      
+      <div class="step-item">
+        <div class="step-number">6</div>
+        <div class="step-content">
+          <p>Swatch again after your first few inches of yoke to confirm the diagonal angle looks right before committing to the full yoke.</p>
+        </div>
+      </div>
+      
+      <div class="callout red">
+        If your stitch multiplier and row multiplier differ by more than 5%, your raglan diagonal angle will be noticeably different from the original pattern. This is not a mistake — it is a mathematical consequence of the gauge difference. Decide whether you prefer to adjust your needle size to bring gauges closer, or accept the slightly different angle.
+      </div>
+      
+      <h3 style="font-size: 16px; font-weight: 600; color: #1A1A1A; margin-bottom: 12px; margin-top: 24px;">Quick Raglan Math Reference</h3>
+      
+      <div class="raglan-table-wrap">
+        <table class="raglan-table">
+          <thead>
+            <tr>
+              <th>What to calculate</th>
+              <th>Formula</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chest stitch count</td>
+              <td>your chest inches &times; your stitches per inch</td>
+            </tr>
+            <tr>
+              <td>Neck stitch count</td>
+              <td>your neck inches &times; your stitches per inch</td>
+            </tr>
+            <tr>
+              <td>Total increases per seam</td>
+              <td>(chest sts - neck sts) &divide; 8</td>
+            </tr>
+            <tr>
+              <td>Raglan rows available</td>
+              <td>raglan depth inches &times; your rows per inch</td>
+            </tr>
+            <tr>
+              <td>Increase every X rows</td>
+              <td>raglan rows &divide; increases per seam (round to whole number)</td>
+            </tr>
+            <tr>
+              <td>Sleeve underarm hold</td>
+              <td>sleeve sts &divide; 2 (approx, adjust to pattern)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <p>Raglan adjustment is one of the more involved gauge calculations in knitting, but it follows a logical process once you break it into steps. The key insight is treating the yoke as a geometry problem: you're controlling the angle of four diagonal lines simultaneously.</p>
+      
+      <div class="callout green">
+        <p>Ready to start scaling? Enter your gauge numbers and get your multipliers first.</p>
+        <a href="/" class="btn-filled" style="margin-top: 10px;">Calculate My Gauge Multipliers &rarr;</a>
+      </div>
     </section>
 
     <!-- CARD 8: MINI GAUGE CHECKER (INTERACTIVE) -->
