@@ -26,8 +26,8 @@
     html { -webkit-text-size-adjust: 100%; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: #FAFAF8;
-      color: #1A1A1A;
+      background: var(--card-bg);
+      color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
@@ -42,21 +42,21 @@
        ================================================================ */
     .site-header { text-align: center; padding: 40px 0 28px; position: relative; }
     .site-header h1 {
-      font-size: 34px; font-weight: 700; color: #2D6A4F;
+      font-size: 34px; font-weight: 700; color: var(--primary);
       letter-spacing: -0.5px;
     }
-    .site-header p { color: #666666; font-size: 16px; margin-top: 4px; font-weight: 400; }
+    .site-header p { color: var(--text-muted); font-size: 16px; margin-top: 4px; font-weight: 400; }
     
     .hero-section { text-align: center; margin-bottom: 40px; }
-    .hero-section h1 { font-size: 36px; font-weight: 700; color: #1A1A1A; margin-bottom: 16px; }
-    .hero-section p { font-size: 16px; color: #666666; max-width: 600px; margin: 0 auto; line-height: 1.6; }
-    .hero-divider { margin: 32px auto; border: 0; border-top: 1px solid #E0E0E0; max-width: 200px; }
+    .hero-section h1 { font-size: 36px; font-weight: 700; color: var(--text-main); margin-bottom: 16px; }
+    .hero-section p { font-size: 16px; color: var(--text-muted); max-width: 600px; margin: 0 auto; line-height: 1.6; }
+    .hero-divider { margin: 32px auto; border: 0; border-top: 1px solid var(--table-border); max-width: 200px; }
 
     /* ================================================================
        SECTION HEADERS
        ================================================================ */
-    h2 { font-size: 24px; font-weight: 600; color: #1A1A1A; margin-bottom: 8px; }
-    .section-subtitle { font-size: 15px; color: #666666; margin-bottom: 24px; }
+    h2 { font-size: 24px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+    .section-subtitle { font-size: 15px; color: var(--text-muted); margin-bottom: 24px; }
     .section { margin-bottom: 56px; }
 
     /* ================================================================
@@ -72,8 +72,8 @@
     }
     
     .tool-card {
-      background: #fff;
-      border: 1px solid #E0E0E0;
+      background: var(--card-bg);
+      border: 1px solid var(--table-border);
       border-radius: 16px;
       padding: 16px;
       text-decoration: none;
@@ -82,7 +82,7 @@
       transition: border-color 0.2s, transform 0.2s;
     }
     .tool-card:hover {
-      border-color: #2D6A4F;
+      border-color: var(--primary);
       transform: translateY(-2px);
       cursor: pointer;
     }
@@ -97,24 +97,24 @@
       margin-bottom: 12px;
       align-self: flex-start;
     }
-    .label-knitting { background: #EAF3DE !important; color: #2D6A4F !important; }
-    .label-crochet { background: #E0F4F1 !important; color: #1A7A6E !important; }
-    .label-both { background: #EDE8F5 !important; color: #5B4A8A !important; }
+    .label-knitting { background: var(--callout-bg) !important; color: var(--primary) !important; }
+    .label-crochet { background: var(--callout-bg) !important; color: #1A7A6E !important; }
+    .label-both { background: var(--callout-bg) !important; color: #5B4A8A !important; }
     
-    .tool-card h3 { font-size: 18px; font-weight: 600; color: #1A1A1A; margin-bottom: 8px; }
-    .tool-card p { font-size: 14px; color: #666666; line-height: 1.5; flex-grow: 1; margin-bottom: 16px; }
+    .tool-card h3 { font-size: 18px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+    .tool-card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; flex-grow: 1; margin-bottom: 16px; }
     
     .tool-card-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-top: 1px solid #F0F0F0;
+      border-top: 1px solid var(--table-border);
       padding-top: 12px;
     }
-    .card-link-text { font-size: 12px; color: #999999; }
+    .card-link-text { font-size: 12px; color: var(--text-muted); }
     .free-pill {
-      font-size: 11px; font-weight: 600; color: #2D6A4F;
-      background: #F4FAF7; padding: 2px 8px; border-radius: 12px;
+      font-size: 11px; font-weight: 600; color: var(--primary);
+      background: var(--callout-bg); padding: 2px 8px; border-radius: 12px;
     }
 
     /* ================================================================
@@ -122,7 +122,7 @@
        ================================================================ */
     .guide-card {
       display: block;
-      background: #F4FAF7;
+      background: var(--callout-bg);
       border-left: 3px solid #2D6A4F;
       border-radius: 16px;
       padding: 16px;
@@ -130,10 +130,10 @@
       transition: transform 0.2s;
     }
     .guide-card:hover { transform: translateY(-2px); }
-    .guide-label { font-size: 11px; font-weight: 700; color: #2D6A4F; margin-bottom: 8px; display: block; }
-    .guide-card h3 { font-size: 18px; font-weight: 600; color: #1A1A1A; margin-bottom: 8px; }
-    .guide-card p { font-size: 14px; color: #666666; line-height: 1.5; margin-bottom: 12px; }
-    .guide-link-text { font-size: 14px; font-weight: 600; color: #2D6A4F; text-decoration: underline; }
+    .guide-label { font-size: 11px; font-weight: 700; color: var(--primary); margin-bottom: 8px; display: block; }
+    .guide-card h3 { font-size: 18px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+    .guide-card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
+    .guide-link-text { font-size: 14px; font-weight: 600; color: var(--primary); text-decoration: underline; }
 
     /* ================================================================
        WHY SECTION
@@ -148,21 +148,21 @@
     }
     .why-item { display: flex; flex-direction: column; align-items: flex-start; }
     .why-icon {
-      width: 20px; height: 20px; color: #2D6A4F; margin-bottom: 8px;
+      width: 20px; height: 20px; color: var(--primary); margin-bottom: 8px;
     }
-    .why-label { font-size: 15px; font-weight: 600; color: #1A1A1A; margin-bottom: 4px; }
-    .why-text { font-size: 14px; color: #666666; line-height: 1.5; }
+    .why-label { font-size: 15px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+    .why-text { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
 
     /* ================================================================
        FOOTER
        ================================================================ */
     .site-footer {
       text-align: center; padding: 32px 0 40px;
-      border-top: 1px solid #E0E0E0; margin-top: 40px;
+      border-top: 1px solid var(--table-border); margin-top: 40px;
     }
-    .footer-quote { font-size: 13px; color: #999999; font-style: italic; margin-bottom: 12px; }
-    .footer-links { font-size: 13px; color: #999999; }
-    .footer-links a { color: #2D6A4F; text-decoration: none; }
+    .footer-quote { font-size: 13px; color: var(--text-muted); font-style: italic; margin-bottom: 12px; }
+    .footer-links { font-size: 13px; color: var(--text-muted); }
+    .footer-links a { color: var(--primary); text-decoration: none; }
     .footer-links a:hover { text-decoration: underline; }
     .footer-links .sep { margin: 0 8px; }
   </style>
