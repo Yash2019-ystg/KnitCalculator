@@ -385,6 +385,7 @@ input:focus, select:focus {
   .copy-results-btn { margin-left: 0; }
 }
 </style>
+  <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
 
@@ -393,6 +394,12 @@ input:focus, select:focus {
      ============================================================ -->
 <header class="site-header">
   <div class="container">
+      <div class="theme-toggle-wrapper">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+          <span class="sun">☀️</span>
+          <span class="moon">🌙</span>
+        </button>
+      </div>
     <h1>StitchScale</h1>
     <p>Knitting &amp; Crochet Pattern Tools</p>
   </div>
@@ -1026,5 +1033,28 @@ document.addEventListener('DOMContentLoaded', function() {
 
 }); // end DOMContentLoaded
 </script>
+
+  <script is:inline id="theme-init">
+    (function() {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      
+      // Load saved theme or fallback to system preference
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
+      
+      root.setAttribute('data-theme', initialTheme);
+
+      if(themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const current = root.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
