@@ -288,3 +288,77 @@ body::after {
   width: 30vw; height: 30vw;
   background: rgba(59, 130, 246, 0.08);
 }
+
+/* ================================================================
+   NAVIGATION & TOOL TITLE
+   ================================================================ */
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 28px 0 24px;
+}
+.nav-link {
+  padding: 10px 20px;
+  border-radius: 24px;
+  background: var(--callout-bg);
+  color: var(--text-muted) !important;
+  text-decoration: none !important;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--card-border);
+  transition: all 0.3s ease;
+}
+.nav-link:hover {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--primary) !important;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.nav-link.active {
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: #fff !important;
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px var(--primary-glow);
+}
+
+.tool-title {
+  font-size: 26px !important;
+  font-weight: 600 !important;
+  color: var(--header-text) !important;
+  margin-top: 10px;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+/* Text & Contrast Fixes for Guide Page */
+li, .checklist li {
+  color: var(--text-body) !important;
+}
+.mistake-header {
+  color: var(--header-text) !important;
+  background: var(--table-alt) !important;
+}
+.mistake-body, .checker-container, .mini-checker {
+  background: transparent !important;
+  color: var(--text-body) !important;
+}
+.stat-value, .checker-result, .checker-title, .result-text {
+  color: var(--primary) !important;
+}
+.raglan-table td, .results-table td {
+  color: var(--text-main) !important;
+}
+strong, b {
+  color: var(--header-text) !important;
+}
+.step-number {
+  background: var(--callout-bg) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--primary) !important;
+  color: var(--primary) !important;
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 16px !important;
+}
