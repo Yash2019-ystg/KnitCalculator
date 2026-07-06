@@ -1,0 +1,1219 @@
+---
+// StitchScale — Pure static HTML page
+// No Astro components, no islands, no hydration, no client directives.
+// All CSS and JS are marked is:inline so Astro passes them through untouched.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Knitting Gauge Calculator & Pattern Scaler | StitchScale</title>
+  <meta name="description" content="Free knitting gauge converter and pattern scaler. Paste your entire pattern and convert all stitch counts instantly. Works for knitting and crochet.">
+  <meta name="keywords" content="knitting gauge calculator, pattern scaler, crochet gauge converter, stitch count converter, knitting needle size converter">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style is:inline>
+/* ================================================================
+   RESET & BASE
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #FAFAF8;
+  color: #1A1A1A;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ================================================================
+   LAYOUT
+   ================================================================ */
+.container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+/* ================================================================
+   HEADER
+   ================================================================ */
+.site-header { text-align: center; padding: 40px 0 28px; }
+.site-header h1 {
+  font-size: 34px; font-weight: 700; color: #2D6A4F;
+  letter-spacing: -0.5px;
+}
+.site-header p { color: #999; font-size: 14px; margin-top: 4px; font-weight: 400; }
+
+/* ================================================================
+   CARDS
+   ================================================================ */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 4px 16px rgba(0,0,0,0.03);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; flex-wrap: wrap; gap: 12px;
+}
+.card-title {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 18px; font-weight: 600; color: #1A1A1A;
+}
+.card-icon {
+  width: 32px; height: 32px; background: #E8F5E9; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #2D6A4F; font-size: 16px; flex-shrink: 0;
+}
+.card-subtitle { font-size: 13px; color: #888; margin-bottom: 16px; }
+
+/* ================================================================
+   TOGGLE SWITCH
+   ================================================================ */
+.toggle-container {
+  display: flex; align-items: center; gap: 8px; font-size: 13px;
+}
+.toggle-text { color: #999; transition: color 0.2s; font-weight: 500; }
+.toggle-text.active { color: #2D6A4F; }
+.toggle-switch {
+  position: relative; width: 40px; height: 22px; display: inline-block; flex-shrink: 0;
+}
+.toggle-switch input { display: none; }
+.toggle-slider {
+  position: absolute; inset: 0; background: #CCC; border-radius: 11px;
+  cursor: pointer; transition: background 0.2s;
+}
+.toggle-slider::after {
+  content: ''; position: absolute; width: 16px; height: 16px;
+  background: #fff; border-radius: 50%; top: 3px; left: 3px;
+  transition: transform 0.2s; box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+.toggle-switch input:checked + .toggle-slider { background: #2D6A4F; }
+.toggle-switch input:checked + .toggle-slider::after { transform: translateX(18px); }
+
+/* ================================================================
+   FORM ELEMENTS
+   ================================================================ */
+.form-group { margin-bottom: 14px; }
+.form-label {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.4px;
+  color: #888; text-transform: uppercase; margin-bottom: 6px;
+}
+input[type="number"], textarea, select {
+  width: 100%; padding: 10px 12px;
+  border: 1px solid #E0E0E0; border-radius: 8px;
+  font-family: 'Inter', sans-serif; font-size: 14px;
+  background: #fff; color: #1A1A1A;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: textfield;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+textarea { resize: vertical; line-height: 1.5; }
+select { cursor: pointer; }
+input:focus, textarea:focus, select:focus {
+  outline: none; border-color: #2D6A4F;
+  box-shadow: 0 0 0 3px rgba(45,106,79,0.1);
+}
+
+/* ================================================================
+   GAUGE CONVERTER — SECTION 2
+   ================================================================ */
+.gauge-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.gauge-column-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+  color: #2D6A4F; text-transform: uppercase; margin-bottom: 14px;
+  padding-bottom: 8px; border-bottom: 1px solid #E8F5E9;
+}
+.remember-row {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 16px; font-size: 13px; color: #666; flex-wrap: wrap;
+}
+.remember-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.remember-row a { color: #2D6A4F; text-decoration: none; font-size: 12px; }
+.remember-row a:hover { text-decoration: underline; }
+
+.multiplier-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.multiplier-box {
+  background: linear-gradient(135deg, #F0FAF0 0%, #E8F5E9 100%);
+  border-radius: 12px; padding: 16px; text-align: center;
+}
+.multiplier-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.4px;
+  color: #666; text-transform: uppercase;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.multiplier-value {
+  font-size: 28px; font-weight: 700; color: #2D6A4F; margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.explanation {
+  background: #F8FBF8; border-left: 3px solid #2D6A4F;
+  border-radius: 0 8px 8px 0; padding: 12px 16px;
+  margin-top: 16px; font-size: 13px; color: #555;
+  line-height: 1.6; display: none;
+}
+.explanation.visible { display: block; }
+
+/* ================================================================
+   BATCH PATTERN SCALER — SECTION 3
+   ================================================================ */
+.batch-layout { display: grid; grid-template-columns: 55% 1fr; gap: 24px; align-items: start; }
+.optional-box {
+  border: 1px dashed #D4D4D0; border-radius: 10px;
+  padding: 14px; margin-top: 14px; background: #FDFDFB;
+}
+.optional-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mode-row {
+  display: flex; align-items: center; gap: 10px; margin-top: 14px;
+  flex-wrap: wrap;
+}
+.mode-row select { width: auto; min-width: 160px; }
+.convert-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 13px; background: #2D6A4F; color: #fff;
+  border: none; border-radius: 10px; font-family: 'Inter', sans-serif;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: background 0.2s, transform 0.1s; margin-top: 16px;
+}
+.convert-btn:hover { background: #245A42; }
+.convert-btn:active { transform: scale(0.98); }
+.error-msg {
+  color: #D32F2F; font-size: 13px; margin-top: 8px;
+  padding: 8px 12px; background: #FFF5F5; border-radius: 6px;
+  border-left: 3px solid #D32F2F; display: none;
+}
+.error-msg.visible { display: block; }
+
+/* ================================================================
+   RESULTS TABLE
+   ================================================================ */
+.results-section { display: none; }
+.results-section.visible { display: block; }
+.results-table {
+  width: 100%; border-collapse: collapse; table-layout: fixed;
+  border-radius: 10px; overflow: hidden;
+}
+.results-table th {
+  background: #2D6A4F; color: #fff;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.5px;
+  text-transform: uppercase; padding: 10px 16px; text-align: left;
+}
+.results-table td {
+  padding: 12px 16px; border-bottom: 1px solid #F0F0F0;
+  font-size: 14px; vertical-align: middle;
+}
+.results-table tbody tr:nth-child(even) { background: #FAFAF8; }
+.results-table tbody tr:nth-child(odd) { background: #FFFFFF; }
+.converted-cell { display: flex; align-items: center; gap: 8px; }
+.converted-main { font-size: 18px; font-weight: 600; color: #1A1A1A; }
+.converted-exact { font-size: 12px; color: #999; margin-top: 2px; }
+.border-note {
+  font-size: 12px; color: #888; margin-top: 10px;
+  padding: 6px 0; display: none;
+}
+.action-buttons { display: flex; gap: 10px; margin-top: 16px; }
+.btn-secondary {
+  flex: 1; padding: 10px 14px;
+  border: 1px solid #E0E0E0; background: #fff; border-radius: 8px;
+  font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all 0.2s; color: #444;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-secondary:hover { background: #F5F5F5; border-color: #CCC; }
+.btn-secondary.copied { color: #2D6A4F; border-color: #2D6A4F; }
+
+/* ================================================================
+   QUICK REFERENCE — SECTION 4
+   ================================================================ */
+.ref-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.ref-card {
+  border: 1px solid #F0F0F0; border-radius: 12px; padding: 16px;
+  transition: transform 0.2s, box-shadow 0.2s; background: #fff;
+}
+.ref-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.ref-card-title {
+  font-size: 13px; font-weight: 600; color: #1A1A1A;
+  display: flex; align-items: center; gap: 6px; margin-bottom: 12px;
+}
+.ref-result {
+  font-size: 13px; color: #555; line-height: 1.7; margin-top: 10px;
+  min-height: 20px;
+}
+.ref-result strong { color: #2D6A4F; }
+.length-buttons { display: flex; gap: 6px; margin-top: 8px; }
+.length-btn {
+  flex: 1; padding: 7px 10px; border: 1px solid #E0E0E0;
+  background: #fff; border-radius: 6px; font-family: 'Inter', sans-serif;
+  font-size: 12px; cursor: pointer; transition: all 0.2s; color: #666;
+}
+.length-btn.active {
+  background: #2D6A4F; color: #fff; border-color: #2D6A4F;
+}
+.length-result {
+  font-size: 18px; font-weight: 600; color: #2D6A4F;
+  margin-top: 8px; min-height: 26px;
+}
+
+/* ================================================================
+   ICONS & TOOLTIP
+   ================================================================ */
+.info-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; border: 1px solid #CCC; border-radius: 50%;
+  font-size: 10px; font-style: italic; color: #999; cursor: pointer;
+  flex-shrink: 0; font-family: Georgia, serif; line-height: 1;
+  transition: border-color 0.2s;
+}
+.info-icon:hover { border-color: #2D6A4F; color: #2D6A4F; }
+.warning-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; background: #FFF3E0; border-radius: 50%;
+  font-size: 10px; font-weight: 700; color: #E65100; cursor: pointer;
+  flex-shrink: 0; line-height: 1;
+}
+.check-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px; background: #E8F5E9; border-radius: 50%;
+  font-size: 10px; font-weight: 700; color: #2D6A4F; cursor: pointer;
+  flex-shrink: 0; line-height: 1;
+}
+#tooltip {
+  position: fixed; background: #fff; border: 1px solid #E0E0E0;
+  border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  max-width: 240px; font-size: 12px; padding: 10px 12px;
+  color: #444; z-index: 9999; pointer-events: none;
+  opacity: 0; transition: opacity 150ms ease;
+  line-height: 1.5;
+}
+#tooltip.visible { opacity: 1; pointer-events: auto; }
+#tooltip::after {
+  content: ''; position: absolute; bottom: -6px; left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent; border-right: 6px solid transparent;
+  border-top: 6px solid #fff;
+}
+#tooltip::before {
+  content: ''; position: absolute; bottom: -7px; left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent; border-right: 6px solid transparent;
+  border-top: 6px solid #E0E0E0;
+}
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+.site-footer {
+  text-align: center; padding: 32px 0 40px;
+  font-size: 13px; color: #BBB;
+}
+.site-footer a { color: #2D6A4F; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer .sep { margin: 0 8px; }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 768px) {
+  .site-header h1 { font-size: 28px; }
+  .card { padding: 18px; }
+  .gauge-grid { grid-template-columns: 1fr; gap: 20px; }
+  .batch-layout { grid-template-columns: 1fr; }
+  .ref-grid { grid-template-columns: 1fr; }
+  .action-buttons { flex-direction: column; }
+  .action-buttons .btn-secondary { width: 100%; }
+  .optional-grid { grid-template-columns: 1fr; }
+  .multiplier-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .multiplier-value { font-size: 24px; }
+}
+
+/* ================================================================
+   PRINT
+   ================================================================ */
+@media print {
+  body { background: #fff; }
+  .site-header, .site-footer, .card:not(#batch-card) { display: none !important; }
+  #batch-card .batch-inputs { display: none !important; }
+  #batch-card { box-shadow: none; border: none; padding: 0; }
+  .results-section { display: block !important; }
+  .action-buttons { display: none !important; }
+  .convert-btn { display: none !important; }
+  .error-msg { display: none !important; }
+}
+</style>
+  <link rel="stylesheet" href="/theme.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <header class="site-header">
+    <div class="container">
+      <div class="theme-toggle-wrapper">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+          <span class="sun">☀️</span>
+          <span class="moon">🌙</span>
+        </button>
+      </div>
+      
+      <h1>StitchScale</h1>
+      
+      <nav class="main-nav">
+        <a href="/gauge-calculator" class="nav-link active">Knitting</a>
+        <a href="/crochet-gauge" class="nav-link ">Crochet</a>
+        <a href="/pattern-size-calculator" class="nav-link ">Size Calc</a>
+        <a href="/yarn-substitution" class="nav-link ">Yarn Sub</a>
+        <a href="/how-to-measure-gauge" class="nav-link ">Guides</a>
+      </nav>
+
+      
+      <h2 class="tool-title">Knitting Gauge Converter</h2>
+      <p>Convert knitting pattern stitch counts instantly.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ============================================================
+         SECTION 2 — GAUGE CONVERTER
+         ============================================================ -->
+    <section class="card" id="gauge-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="card-icon">⊞</div>
+          Gauge Converter
+        </div>
+        <div class="toggle-container">
+          <span id="toggle-label-left" class="toggle-text active">inches</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="unit-toggle">
+            <span class="toggle-slider"></span>
+          </label>
+          <span id="toggle-label-right" class="toggle-text">cm</span>
+        </div>
+      </div>
+
+      <div class="gauge-grid">
+        <!-- Left column: Pattern gauge -->
+        <div>
+          <div class="gauge-column-label">Pattern Gauge (from the booklet)</div>
+          <div class="form-group">
+            <label class="form-label" for="pattern-stitches">
+              <span class="unit-label" data-prefix="STITCHES">STITCHES PER 4 INCHES</span>
+            </label>
+            <input type="number" id="pattern-stitches" placeholder="e.g. 20" step="any" min="0" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="pattern-rows">
+              <span class="unit-label" data-prefix="ROWS">ROWS PER 4 INCHES</span>
+            </label>
+            <input type="number" id="pattern-rows" placeholder="e.g. 28" step="any" min="0" autocomplete="off">
+          </div>
+        </div>
+        <!-- Right column: Your gauge -->
+        <div>
+          <div class="gauge-column-label">Your Gauge (from your swatch)</div>
+          <div class="form-group">
+            <label class="form-label" for="your-stitches">
+              <span class="unit-label" data-prefix="STITCHES">STITCHES PER 4 INCHES</span>
+            </label>
+            <input type="number" id="your-stitches" placeholder="e.g. 22" step="any" min="0" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="your-rows">
+              <span class="unit-label" data-prefix="ROWS">ROWS PER 4 INCHES</span>
+            </label>
+            <input type="number" id="your-rows" placeholder="e.g. 30" step="any" min="0" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <!-- Remember gauge -->
+      <div class="remember-row">
+        <label>
+          <input type="checkbox" id="remember-gauge"> Remember my gauge on this device
+        </label>
+        <a href="#" id="clear-gauge">Clear saved gauge</a>
+      </div>
+
+      <!-- Multiplier display -->
+      <div class="multiplier-row">
+        <div class="multiplier-box">
+          <div class="multiplier-label">
+            STITCH MULTIPLIER
+            <span class="info-icon" tabindex="0" data-tooltip="Pattern stitches ÷ your stitches. Values below 1.0 mean your gauge is looser (fewer stitches needed). Above 1.0 means tighter (more stitches needed).">i</span>
+          </div>
+          <div class="multiplier-value" id="stitch-multiplier">—</div>
+        </div>
+        <div class="multiplier-box">
+          <div class="multiplier-label">
+            ROW MULTIPLIER
+            <span class="info-icon" tabindex="0" data-tooltip="Pattern rows ÷ your rows. Values below 1.0 mean your rows are taller (fewer rows needed). Above 1.0 means shorter (more rows needed).">i</span>
+          </div>
+          <div class="multiplier-value" id="row-multiplier">—</div>
+        </div>
+      </div>
+
+      <!-- Explanation -->
+      <div class="explanation" id="explanation"></div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 3 — BATCH PATTERN SCALER
+         ============================================================ -->
+    <section class="card" id="batch-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="card-icon">⊕</div>
+          Batch Pattern Scaler
+          <span class="info-icon" tabindex="0" data-tooltip="Paste all the stitch or row counts from your pattern. StitchScale will multiply each number by your gauge ratio and show the converted counts you should use.">i</span>
+        </div>
+      </div>
+      <p class="card-subtitle">Paste all your pattern numbers and convert them in one click.</p>
+
+      <div class="batch-layout">
+        <!-- Left: inputs -->
+        <div class="batch-inputs">
+          <div class="form-group">
+            <label class="form-label" for="pattern-numbers">PASTE YOUR PATTERN NUMBERS (ONE PER LINE)</label>
+            <textarea id="pattern-numbers" rows="10" placeholder="96&#10;42&#10;20&#10;18&#10;36"></textarea>
+          </div>
+
+          <div class="optional-box">
+            <div class="optional-grid">
+              <div class="form-group" style="margin-bottom:0">
+                <label class="form-label" for="pattern-repeat">
+                  PATTERN REPEAT (OPTIONAL)
+                  <span class="info-icon" tabindex="0" data-tooltip="If your pattern uses a repeating stitch like K2P2 rib, enter the repeat size (e.g. 4) so converted numbers round to a full repeat instead of a random number.">i</span>
+                </label>
+                <input type="number" id="pattern-repeat" placeholder="e.g. 4" min="1" step="1" autocomplete="off">
+              </div>
+              <div class="form-group" id="border-stitches-wrapper" style="margin-bottom:0">
+                <label class="form-label" for="border-stitches">
+                  BORDER ST. PER SIDE (OPTIONAL)
+                  <span class="info-icon" tabindex="0" data-tooltip="If your pattern has edge/selvedge stitches that shouldn't be scaled, enter the count per side (e.g. 2). These will be subtracted before scaling, then added back.">i</span>
+                </label>
+                <input type="number" id="border-stitches" placeholder="e.g. 2" min="0" step="1" autocomplete="off">
+              </div>
+            </div>
+          </div>
+
+          <div class="mode-row">
+            <select id="scale-mode">
+              <option value="stitches">Scaling stitches</option>
+              <option value="rows">Scaling rows</option>
+            </select>
+            <span class="info-icon" tabindex="0" data-tooltip="Choose whether you're converting stitch counts (horizontal gauge) or row counts (vertical gauge).">i</span>
+          </div>
+
+          <button class="convert-btn" id="convert-btn">+ Convert All Numbers</button>
+          <div class="error-msg" id="convert-error"></div>
+        </div>
+
+        <!-- Right: results -->
+        <div class="results-section" id="results-section">
+          <table class="results-table" id="results-table">
+            <thead>
+              <tr>
+                <th>Original</th>
+                <th>Converted</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+          <div class="border-note" id="border-note"></div>
+          <div class="action-buttons">
+            <button class="btn-secondary" id="copy-btn">📋 Copy Results</button>
+            <button class="btn-secondary" id="print-btn">🖨️ Print / Save as PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+         SECTION 4 — QUICK REFERENCE & CONVERTERS
+         ============================================================ -->
+    <section class="card" id="ref-card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="card-icon">☰</div>
+          Quick Reference &amp; Converters
+        </div>
+      </div>
+
+      <div class="ref-grid">
+        <!-- Sub-tool A: Needle Sizes -->
+        <div class="ref-card">
+          <div class="ref-card-title">
+            Needle / Hook Size
+            <span class="info-icon" tabindex="0" data-tooltip="Convert between US, UK, and metric needle/hook sizes instantly.">i</span>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <select id="needle-select">
+              <option value="">Select US size…</option>
+              <option value="0">US 0</option>
+              <option value="1">US 1</option>
+              <option value="2">US 2</option>
+              <option value="3">US 3</option>
+              <option value="4">US 4</option>
+              <option value="5">US 5</option>
+              <option value="6">US 6</option>
+              <option value="7">US 7</option>
+              <option value="8">US 8</option>
+              <option value="9">US 9</option>
+              <option value="10">US 10</option>
+              <option value="10.5">US 10.5</option>
+              <option value="11">US 11</option>
+              <option value="13">US 13</option>
+              <option value="15">US 15</option>
+              <option value="17">US 17</option>
+            </select>
+          </div>
+          <div class="ref-result" id="needle-result"></div>
+        </div>
+
+        <!-- Sub-tool B: Yarn Weight -->
+        <div class="ref-card">
+          <div class="ref-card-title">
+            Yarn Weight Reference
+            <span class="info-icon" tabindex="0" data-tooltip="Standard yarn weight categories with typical gauge ranges, needle sizes, and common uses based on Craft Yarn Council standards.">i</span>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <select id="yarn-select">
+              <option value="">Select weight…</option>
+              <option value="lace">Lace</option>
+              <option value="fingering">Fingering</option>
+              <option value="sport">Sport</option>
+              <option value="dk">DK</option>
+              <option value="worsted">Worsted</option>
+              <option value="bulky">Bulky</option>
+              <option value="super-bulky">Super Bulky</option>
+            </select>
+          </div>
+          <div class="ref-result" id="yarn-result"></div>
+        </div>
+
+        <!-- Sub-tool C: Length Converter -->
+        <div class="ref-card">
+          <div class="ref-card-title">Inches ↔ CM</div>
+          <div class="form-group" style="margin-bottom:0">
+            <input type="number" id="length-input" placeholder="Enter value" step="any" min="0" autocomplete="off">
+          </div>
+          <div class="length-buttons">
+            <button class="length-btn active" id="in-to-cm-btn">in → cm</button>
+            <button class="length-btn" id="cm-to-in-btn">cm → in</button>
+          </div>
+          <div class="length-result" id="length-result"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container">
+      &copy; 2025 StitchScale
+      <span class="sep">&middot;</span>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <span class="sep">&middot;</span>
+      <a href="/about">About</a>
+    </div>
+  </footer>
+
+  <!-- Single shared tooltip element -->
+  <div id="tooltip"></div>
+
+
+<!-- ================================================================
+     ALL JAVASCRIPT — is:inline prevents Astro from bundling this
+     ================================================================ -->
+<script is:inline>
+/*
+ * ================================================================
+ * STITCHSCALE — JAVASCRIPT ARCHITECTURE PLAN
+ * ================================================================
+ *
+ * ALL code runs inside a single DOMContentLoaded listener.
+ * No JS executes before the DOM is fully parsed.
+ *
+ * STATE:
+ *   let stitchMultiplier = null   (set by updateGauge)
+ *   let rowMultiplier    = null   (set by updateGauge)
+ *
+ * DATA FLOW:
+ *   1. On each keystroke in any of the 4 gauge inputs:
+ *      → updateGauge() reads all 4 inputs via getElementById,
+ *        calculates both multipliers, updates the display.
+ *      → saveGauge() persists to localStorage if checkbox is on.
+ *
+ *   2. On Convert button click:
+ *      → updateGauge() is called FIRST (line 1 of handler).
+ *      → Then the handler reads stitchMultiplier / rowMultiplier
+ *        directly (the variables set by updateGauge).
+ *      → If null → inline error message (never alert()).
+ *      → Otherwise parse textarea, calculate, render results.
+ *
+ *   3. On page load:
+ *      → Check localStorage for saved gauge.
+ *      → If found, fill inputs + call updateGauge().
+ *
+ * TOOLTIP SYSTEM:
+ *   One single #tooltip div is reused for all triggers.
+ *   Any element with data-tooltip gets mouseenter/leave/click
+ *   listeners. initTooltips() is called on load and after
+ *   dynamic content is created (result table rows).
+ *
+ * ZERO framework involvement. ZERO alert() calls.
+ * ================================================================
+ */
+
+document.addEventListener('DOMContentLoaded', function() {
+
+  /* ══════════════════════════════════════════════════════════════
+     STATE — accessible to all functions below
+     ══════════════════════════════════════════════════════════════ */
+  let stitchMultiplier = null;
+  let rowMultiplier    = null;
+
+
+  /* ══════════════════════════════════════════════════════════════
+     SECTION 1 — GAUGE CONVERTER
+     ══════════════════════════════════════════════════════════════ */
+
+  function updateGauge() {
+    // Always read FRESH from the DOM by ID — never from cached refs
+    var pSt = parseFloat(document.getElementById('pattern-stitches').value);
+    var pRw = parseFloat(document.getElementById('pattern-rows').value);
+    var ySt = parseFloat(document.getElementById('your-stitches').value);
+    var yRw = parseFloat(document.getElementById('your-rows').value);
+
+    // Stitch multiplier
+    if (pSt > 0 && ySt > 0) {
+      stitchMultiplier = pSt / ySt;
+      document.getElementById('stitch-multiplier').textContent = stitchMultiplier.toFixed(3);
+    } else {
+      stitchMultiplier = null;
+      document.getElementById('stitch-multiplier').textContent = '\u2014';
+    }
+
+    // Row multiplier
+    if (pRw > 0 && yRw > 0) {
+      rowMultiplier = pRw / yRw;
+      document.getElementById('row-multiplier').textContent = rowMultiplier.toFixed(3);
+    } else {
+      rowMultiplier = null;
+      document.getElementById('row-multiplier').textContent = '\u2014';
+    }
+
+    // Plain English explanation
+    var explEl = document.getElementById('explanation');
+    if (stitchMultiplier !== null && rowMultiplier !== null) {
+      var sw = stitchMultiplier < 1 ? 'tighter' : (stitchMultiplier > 1 ? 'looser' : 'the same as');
+      var rw = rowMultiplier < 1 ? 'shorter' : (rowMultiplier > 1 ? 'taller' : 'the same as');
+      explEl.innerHTML =
+        'Your stitches are <strong>' + sw + '</strong> than the pattern. ' +
+        'Multiply all stitch counts by <strong>' + stitchMultiplier.toFixed(3) + '</strong> ' +
+        'and all row counts by <strong>' + rowMultiplier.toFixed(3) + '</strong>.';
+      explEl.classList.add('visible');
+    } else if (stitchMultiplier !== null) {
+      explEl.innerHTML =
+        'Stitch multiplier: <strong>' + stitchMultiplier.toFixed(3) + '</strong>. Enter both row values to see the row multiplier.';
+      explEl.classList.add('visible');
+    } else if (rowMultiplier !== null) {
+      explEl.innerHTML =
+        'Row multiplier: <strong>' + rowMultiplier.toFixed(3) + '</strong>. Enter both stitch values to see the stitch multiplier.';
+      explEl.classList.add('visible');
+    } else {
+      explEl.classList.remove('visible');
+    }
+  }
+
+  // Attach input listeners to all 4 gauge fields
+  ['pattern-stitches', 'pattern-rows', 'your-stitches', 'your-rows'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function() {
+      updateGauge();
+      saveGauge();
+    });
+  });
+
+
+  /* ══════════════════════════════════════════════════════════════
+     REMEMBER GAUGE — localStorage
+     ══════════════════════════════════════════════════════════════ */
+
+  function saveGauge() {
+    if (document.getElementById('remember-gauge').checked) {
+      localStorage.setItem('stitchscale_gauge', JSON.stringify({
+        pSt: document.getElementById('pattern-stitches').value,
+        pRw: document.getElementById('pattern-rows').value,
+        ySt: document.getElementById('your-stitches').value,
+        yRw: document.getElementById('your-rows').value
+      }));
+    }
+  }
+
+  document.getElementById('remember-gauge').addEventListener('change', function() {
+    if (this.checked) {
+      saveGauge();
+    } else {
+      localStorage.removeItem('stitchscale_gauge');
+    }
+  });
+
+  document.getElementById('clear-gauge').addEventListener('click', function(e) {
+    e.preventDefault();
+    localStorage.removeItem('stitchscale_gauge');
+    document.getElementById('remember-gauge').checked = false;
+    ['pattern-stitches', 'pattern-rows', 'your-stitches', 'your-rows'].forEach(function(id) {
+      document.getElementById(id).value = '';
+    });
+    updateGauge();
+  });
+
+  // Load saved gauge on startup
+  (function loadSavedGauge() {
+    var saved = localStorage.getItem('stitchscale_gauge');
+    if (saved) {
+      try {
+        var d = JSON.parse(saved);
+        document.getElementById('pattern-stitches').value = d.pSt || '';
+        document.getElementById('pattern-rows').value     = d.pRw || '';
+        document.getElementById('your-stitches').value    = d.ySt || '';
+        document.getElementById('your-rows').value        = d.yRw || '';
+        document.getElementById('remember-gauge').checked = true;
+        updateGauge();
+      } catch(err) { /* corrupted data, ignore */ }
+    }
+  })();
+
+
+  /* ══════════════════════════════════════════════════════════════
+     UNIT TOGGLE — inches ↔ cm (labels only, math unchanged)
+     ══════════════════════════════════════════════════════════════ */
+
+  document.getElementById('unit-toggle').addEventListener('change', function() {
+    var useCm = this.checked;
+    var suffix = useCm ? ' PER 10 CM' : ' PER 4 INCHES';
+    document.querySelectorAll('.unit-label').forEach(function(el) {
+      el.textContent = el.getAttribute('data-prefix') + suffix;
+    });
+    document.getElementById('toggle-label-left').classList.toggle('active', !useCm);
+    document.getElementById('toggle-label-right').classList.toggle('active', useCm);
+  });
+
+
+  /* ══════════════════════════════════════════════════════════════
+     SCALE MODE — hide border stitches when scaling rows
+     ══════════════════════════════════════════════════════════════ */
+
+  document.getElementById('scale-mode').addEventListener('change', function() {
+    var wrapper = document.getElementById('border-stitches-wrapper');
+    if (this.value === 'rows') {
+      wrapper.style.display = 'none';
+      document.getElementById('border-stitches').value = '';
+    } else {
+      wrapper.style.display = '';
+    }
+  });
+
+
+  /* ══════════════════════════════════════════════════════════════
+     CONVERT BUTTON — main conversion logic
+     ══════════════════════════════════════════════════════════════ */
+
+  document.getElementById('convert-btn').addEventListener('click', function() {
+    // Step 1: Recalculate gauge from live inputs
+    updateGauge();
+
+    // Step 2: Read mode
+    var mode = document.getElementById('scale-mode').value;
+
+    // Step 3: Pick active multiplier
+    var activeMultiplier = (mode === 'stitches') ? stitchMultiplier : rowMultiplier;
+
+    // Step 4: Validate
+    var errorEl = document.getElementById('convert-error');
+    if (activeMultiplier === null) {
+      errorEl.textContent = 'Please enter your gauge values above first.';
+      errorEl.classList.add('visible');
+      return;
+    }
+    errorEl.classList.remove('visible');
+
+    // Step 5: Parse textarea
+    var raw = document.getElementById('pattern-numbers').value.trim();
+    if (!raw) {
+      errorEl.textContent = 'Please paste at least one number in the textarea.';
+      errorEl.classList.add('visible');
+      return;
+    }
+    var lines = raw.split('\n');
+    var numbers = [];
+    for (var i = 0; i < lines.length; i++) {
+      var trimmed = lines[i].trim();
+      if (trimmed !== '' && !isNaN(parseFloat(trimmed)) && isFinite(trimmed)) {
+        numbers.push(parseFloat(trimmed));
+      }
+    }
+    if (numbers.length === 0) {
+      errorEl.textContent = 'No valid numbers found. Enter one number per line.';
+      errorEl.classList.add('visible');
+      return;
+    }
+
+    // Step 6: Pattern repeat (optional)
+    var repeatVal = parseFloat(document.getElementById('pattern-repeat').value) || 0;
+    if (repeatVal < 0) repeatVal = 0;
+
+    // Step 7: Border stitches (optional, only in stitch mode)
+    var borderVal = 0;
+    if (mode === 'stitches') {
+      borderVal = parseFloat(document.getElementById('border-stitches').value) || 0;
+      if (borderVal < 0) borderVal = 0;
+    }
+
+    // Step 8: Calculate each number
+    var results = [];
+    for (var j = 0; j < numbers.length; j++) {
+      var original = numbers[j];
+
+      // 8a: Subtract border stitches
+      var adjusted = original;
+      if (borderVal > 0) {
+        adjusted = original - (borderVal * 2);
+      }
+
+      // 8b: Multiply by active multiplier
+      var converted = adjusted * activeMultiplier;
+      var exact = converted; // save the raw decimal for display
+
+      // 8c: Round
+      var rounded;
+      if (repeatVal > 0) {
+        rounded = Math.ceil(converted / repeatVal) * repeatVal;
+      } else {
+        rounded = Math.round(converted);
+      }
+
+      // 8d: Add border back
+      if (borderVal > 0) {
+        rounded = rounded + (borderVal * 2);
+      }
+
+      results.push({ original: original, rounded: rounded, exact: exact });
+    }
+
+    // Step 9: Build results table
+    var tbody = document.getElementById('results-body');
+    tbody.innerHTML = '';
+
+    for (var k = 0; k < results.length; k++) {
+      var r = results[k];
+      var tr = document.createElement('tr');
+
+      // Column 1: Original
+      var td1 = document.createElement('td');
+      td1.textContent = r.original;
+      tr.appendChild(td1);
+
+      // Column 2: Converted
+      var td2 = document.createElement('td');
+
+      var cellDiv = document.createElement('div');
+      cellDiv.className = 'converted-cell';
+
+      var mainSpan = document.createElement('span');
+      mainSpan.className = 'converted-main';
+      mainSpan.textContent = r.rounded;
+      cellDiv.appendChild(mainSpan);
+
+      // Tooltip icon
+      if (repeatVal > 0) {
+        var checkSpan = document.createElement('span');
+        checkSpan.className = 'check-icon';
+        checkSpan.textContent = '\u2713';
+        checkSpan.setAttribute('tabindex', '0');
+        checkSpan.setAttribute('data-tooltip', 'Rounded to nearest full repeat of ' + repeatVal);
+        cellDiv.appendChild(checkSpan);
+      } else if (r.rounded % 2 !== 0) {
+        var warnSpan = document.createElement('span');
+        warnSpan.className = 'warning-icon';
+        warnSpan.textContent = '!';
+        warnSpan.setAttribute('tabindex', '0');
+        warnSpan.setAttribute('data-tooltip', 'Consider using an even number if your pattern uses ribbing or symmetrical shaping');
+        cellDiv.appendChild(warnSpan);
+      }
+
+      td2.appendChild(cellDiv);
+
+      // Exact decimal
+      var exactDiv = document.createElement('div');
+      exactDiv.className = 'converted-exact';
+      exactDiv.textContent = '(' + r.exact.toFixed(1) + ')';
+      td2.appendChild(exactDiv);
+
+      tr.appendChild(td2);
+      tbody.appendChild(tr);
+    }
+
+    // Border note
+    var borderNote = document.getElementById('border-note');
+    if (borderVal > 0) {
+      borderNote.textContent = 'Border stitches (' + (borderVal * 2) + ' total) included in final counts above';
+      borderNote.style.display = 'block';
+    } else {
+      borderNote.style.display = 'none';
+    }
+
+    // Step 10: Show results
+    document.getElementById('results-section').classList.add('visible');
+
+    // Re-init tooltips for the newly created icons
+    initTooltips();
+  });
+
+
+  /* ══════════════════════════════════════════════════════════════
+     COPY RESULTS
+     ══════════════════════════════════════════════════════════════ */
+
+  document.getElementById('copy-btn').addEventListener('click', function() {
+    var rows = document.querySelectorAll('#results-body tr');
+    var nums = [];
+    rows.forEach(function(tr) {
+      var m = tr.querySelector('.converted-main');
+      if (m) nums.push(m.textContent);
+    });
+    var btn = document.getElementById('copy-btn');
+    if (navigator.clipboard && nums.length > 0) {
+      navigator.clipboard.writeText(nums.join('\n')).then(function() {
+        var orig = btn.innerHTML;
+        btn.innerHTML = '✓ Copied!';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.innerHTML = orig;
+          btn.classList.remove('copied');
+        }, 1500);
+      });
+    }
+  });
+
+
+  /* ══════════════════════════════════════════════════════════════
+     PRINT
+     ══════════════════════════════════════════════════════════════ */
+
+  document.getElementById('print-btn').addEventListener('click', function() {
+    window.print();
+  });
+
+
+  /* ══════════════════════════════════════════════════════════════
+     NEEDLE SIZE CONVERTER
+     ══════════════════════════════════════════════════════════════ */
+
+  var needleData = {
+    '0':    { uk: '14',  mm: '2.0' },
+    '1':    { uk: '13',  mm: '2.25' },
+    '2':    { uk: '12',  mm: '2.75' },
+    '3':    { uk: '11',  mm: '3.25' },
+    '4':    { uk: '10',  mm: '3.5' },
+    '5':    { uk: '9',   mm: '3.75' },
+    '6':    { uk: '8',   mm: '4.0' },
+    '7':    { uk: '7',   mm: '4.5' },
+    '8':    { uk: '6',   mm: '5.0' },
+    '9':    { uk: '5',   mm: '5.5' },
+    '10':   { uk: '4',   mm: '6.0' },
+    '10.5': { uk: '3',   mm: '6.5' },
+    '11':   { uk: '1',   mm: '8.0' },
+    '13':   { uk: '00',  mm: '9.0' },
+    '15':   { uk: '000', mm: '10.0' },
+    '17':   { uk: '\u2014',  mm: '12.0' }
+  };
+
+  document.getElementById('needle-select').addEventListener('change', function() {
+    var result = document.getElementById('needle-result');
+    var d = needleData[this.value];
+    if (d) {
+      result.innerHTML = '<strong>UK ' + d.uk + '</strong> &middot; <strong>' + d.mm + ' mm</strong>';
+    } else {
+      result.textContent = '';
+    }
+  });
+
+
+  /* ══════════════════════════════════════════════════════════════
+     YARN WEIGHT REFERENCE
+     ══════════════════════════════════════════════════════════════ */
+
+  var yarnData = {
+    'lace':        { gauge: '32\u201334 sts per 4\u2033', needle: 'US 000\u20131 (1.5\u20132.25 mm)', uses: 'Lace shawls, doilies, delicate accessories' },
+    'fingering':   { gauge: '27\u201332 sts per 4\u2033', needle: 'US 1\u20133 (2.25\u20133.25 mm)',  uses: 'Socks, lightweight shawls, baby items' },
+    'sport':       { gauge: '23\u201326 sts per 4\u2033', needle: 'US 3\u20135 (3.25\u20133.75 mm)',  uses: 'Light sweaters, baby garments, accessories' },
+    'dk':          { gauge: '21\u201324 sts per 4\u2033', needle: 'US 5\u20137 (3.75\u20134.5 mm)',   uses: 'Sweaters, scarves, blankets, hats' },
+    'worsted':     { gauge: '16\u201320 sts per 4\u2033', needle: 'US 7\u20139 (4.5\u20135.5 mm)',    uses: 'Sweaters, afghans, mittens, hats' },
+    'bulky':       { gauge: '12\u201315 sts per 4\u2033', needle: 'US 9\u201311 (5.5\u20138.0 mm)',   uses: 'Chunky sweaters, rugs, quick blankets' },
+    'super-bulky': { gauge: '6\u201311 sts per 4\u2033',  needle: 'US 11+ (8.0 mm+)',                 uses: 'Heavy blankets, arm knitting, quick gifts' }
+  };
+
+  document.getElementById('yarn-select').addEventListener('change', function() {
+    var result = document.getElementById('yarn-result');
+    var d = yarnData[this.value];
+    if (d) {
+      result.innerHTML =
+        '<div><strong>Gauge:</strong> ' + d.gauge + '</div>' +
+        '<div><strong>Needles:</strong> ' + d.needle + '</div>' +
+        '<div><strong>Uses:</strong> ' + d.uses + '</div>';
+    } else {
+      result.textContent = '';
+    }
+  });
+
+
+  /* ══════════════════════════════════════════════════════════════
+     LENGTH CONVERTER — inches ↔ cm
+     ══════════════════════════════════════════════════════════════ */
+
+  var lengthMode = 'in-to-cm';
+
+  document.getElementById('in-to-cm-btn').addEventListener('click', function() {
+    lengthMode = 'in-to-cm';
+    this.classList.add('active');
+    document.getElementById('cm-to-in-btn').classList.remove('active');
+    convertLength();
+  });
+
+  document.getElementById('cm-to-in-btn').addEventListener('click', function() {
+    lengthMode = 'cm-to-in';
+    this.classList.add('active');
+    document.getElementById('in-to-cm-btn').classList.remove('active');
+    convertLength();
+  });
+
+  document.getElementById('length-input').addEventListener('input', convertLength);
+
+  function convertLength() {
+    var val = parseFloat(document.getElementById('length-input').value);
+    var resultEl = document.getElementById('length-result');
+    if (isNaN(val)) {
+      resultEl.textContent = '';
+      return;
+    }
+    if (lengthMode === 'in-to-cm') {
+      resultEl.textContent = (val * 2.54).toFixed(2) + ' cm';
+    } else {
+      resultEl.textContent = (val / 2.54).toFixed(2) + ' inches';
+    }
+  }
+
+
+  /* ══════════════════════════════════════════════════════════════
+     TOOLTIP SYSTEM — single shared #tooltip element
+     ══════════════════════════════════════════════════════════════ */
+
+  var tooltipEl = document.getElementById('tooltip');
+  var activeTooltipTrigger = null;
+
+  function showTooltip(trigger) {
+    var text = trigger.getAttribute('data-tooltip');
+    if (!text) return;
+
+    tooltipEl.textContent = text;
+    tooltipEl.classList.add('visible');
+    activeTooltipTrigger = trigger;
+
+    // Position: above the trigger, centered
+    var rect = trigger.getBoundingClientRect();
+
+    // Temporarily make visible offscreen to measure
+    tooltipEl.style.left = '0px';
+    tooltipEl.style.top = '0px';
+    var tRect = tooltipEl.getBoundingClientRect();
+
+    var left = rect.left + (rect.width / 2) - (tRect.width / 2);
+    var top  = rect.top - tRect.height - 10;
+
+    // If off top, show below
+    if (top < 4) {
+      top = rect.bottom + 10;
+    }
+    // Clamp horizontal
+    if (left < 8) left = 8;
+    if (left + tRect.width > window.innerWidth - 8) {
+      left = window.innerWidth - tRect.width - 8;
+    }
+
+    tooltipEl.style.left = left + 'px';
+    tooltipEl.style.top  = top + 'px';
+  }
+
+  function hideTooltip() {
+    tooltipEl.classList.remove('visible');
+    activeTooltipTrigger = null;
+  }
+
+  function initTooltips() {
+    var triggers = document.querySelectorAll('[data-tooltip]');
+    triggers.forEach(function(el) {
+      // Avoid adding duplicate listeners by marking elements
+      if (el._tooltipBound) return;
+      el._tooltipBound = true;
+
+      el.addEventListener('mouseenter', function() { showTooltip(el); });
+      el.addEventListener('mouseleave', function() { hideTooltip(); });
+      el.addEventListener('focus',      function() { showTooltip(el); });
+      el.addEventListener('blur',       function() { hideTooltip(); });
+      el.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (activeTooltipTrigger === el && tooltipEl.classList.contains('visible')) {
+          hideTooltip();
+        } else {
+          showTooltip(el);
+        }
+      });
+    });
+  }
+
+  // Dismiss tooltip on click elsewhere
+  document.addEventListener('click', function() { hideTooltip(); });
+
+  // Initialize tooltips for static elements
+  initTooltips();
+
+}); // end DOMContentLoaded
+</script>
+
+
+  <script is:inline id="theme-init">
+    (function() {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      
+      // Load saved theme or fallback to system preference
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
+      
+      root.setAttribute('data-theme', initialTheme);
+
+      if(themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const current = root.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
