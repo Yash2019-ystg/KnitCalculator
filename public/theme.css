@@ -69,10 +69,7 @@ p, .card-subtitle, .toggle-text, .mistake-body, .form-label, .ref-result, .expla
 .site-header {
   position: relative;
 }
-.site-header h1, .site-header .site-title-h1 {
-  font-size: 34px;
-  font-weight: 700;
-  margin-bottom: 0;
+.site-header h1 {
   background: linear-gradient(135deg, var(--primary), var(--accent)) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
@@ -372,19 +369,4 @@ strong, b {
   width: 32px !important;
   height: 32px !important;
   font-size: 16px !important;
-}
-
-/* Fixes for specific pattern-size-calculator sections */
-.limitation-item, .callout-box {
-  color: var(--text-body) !important;
-}
-.callout-box {
-  background: var(--callout-bg) !important;
-  border-left-color: var(--primary) !important;
-}
-.limitation-item {
-  border-bottom-color: var(--table-border) !important;
-}
-.limitation-icon {
-  color: #ef4444 !important;
 }

@@ -1,0 +1,249 @@
+---
+// About GaugeScale Page
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="canonical" href="https://www.gaugescale.com/about">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | GaugeScale</title>
+  <meta name="description" content="Read the about gaugescale for GaugeScale, your source for free knitting and crochet tools.">
+  <meta name="keywords" content="free knitting tools, knitting calculators, crochet calculators, knitting gauge tools, free crochet tools online">
+  
+  <meta property="og:title" content="About Us | GaugeScale">
+  <meta property="og:description" content="Free calculators and guides for knitters and crocheters. No sign-up, no ads.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style is:inline>
+    /* ================================================================
+       RESET & BASE
+       ================================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--card-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================================================================
+       LAYOUT
+       ================================================================ */
+    .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+    /* ================================================================
+       HEADER & HERO
+       ================================================================ */
+    .site-header { text-align: center; padding: 40px 0 28px; position: relative; }
+    .site-header h1 {
+      font-size: 34px; font-weight: 700; color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+    .site-header p { color: var(--text-muted); font-size: 16px; margin-top: 4px; font-weight: 400; }
+    
+    .hero-section { text-align: center; margin-bottom: 40px; }
+    .hero-section h1 { font-size: 36px; font-weight: 700; color: var(--text-main); margin-bottom: 16px; }
+    .hero-section p { font-size: 16px; color: var(--text-muted); max-width: 600px; margin: 0 auto; line-height: 1.6; }
+    .hero-divider { margin: 32px auto; border: 0; border-top: 1px solid var(--table-border); max-width: 200px; }
+
+    /* ================================================================
+       SECTION HEADERS
+       ================================================================ */
+    h2 { font-size: 24px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+    .section-subtitle { font-size: 15px; color: var(--text-muted); margin-bottom: 24px; }
+    .section { margin-bottom: 56px; }
+
+    /* ================================================================
+       TOOLS GRID
+       ================================================================ */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 768px) {
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+    
+    .tool-card {
+      background: var(--card-bg);
+      border: 1px solid var(--table-border);
+      border-radius: 16px;
+      padding: 16px;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .tool-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      cursor: pointer;
+    }
+    
+    .tool-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+    .label-knitting { background: var(--callout-bg) !important; color: var(--primary) !important; }
+    .label-crochet { background: var(--callout-bg) !important; color: #1A7A6E !important; }
+    .label-both { background: var(--callout-bg) !important; color: #5B4A8A !important; }
+    
+    .tool-card h3 { font-size: 18px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+    .tool-card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; flex-grow: 1; margin-bottom: 16px; }
+    
+    .tool-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--table-border);
+      padding-top: 12px;
+    }
+    .card-link-text { font-size: 12px; color: var(--text-muted); }
+    .free-pill {
+      font-size: 11px; font-weight: 600; color: var(--primary);
+      background: var(--callout-bg); padding: 2px 8px; border-radius: 12px;
+    }
+
+    /* ================================================================
+       GUIDE SECTION
+       ================================================================ */
+    .guide-card {
+      display: block;
+      background: var(--callout-bg);
+      border-left: 3px solid #2D6A4F;
+      border-radius: 16px;
+      padding: 16px;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .guide-card:hover { transform: translateY(-2px); }
+    .guide-label { font-size: 11px; font-weight: 700; color: var(--primary); margin-bottom: 8px; display: block; }
+    .guide-card h3 { font-size: 18px; font-weight: 600; color: var(--text-main); margin-bottom: 8px; }
+    .guide-card p { font-size: 14px; color: var(--text-muted); line-height: 1.5; margin-bottom: 12px; }
+    .guide-link-text { font-size: 14px; font-weight: 600; color: var(--primary); text-decoration: underline; }
+
+    /* ================================================================
+       WHY SECTION
+       ================================================================ */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 768px) {
+      .why-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+    .why-item { display: flex; flex-direction: column; align-items: flex-start; }
+    .why-icon {
+      width: 20px; height: 20px; color: var(--primary); margin-bottom: 8px;
+    }
+    .why-label { font-size: 15px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+    .why-text { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ================================================================
+       FOOTER
+       ================================================================ */
+    .site-footer {
+      text-align: center; padding: 32px 0 40px;
+      border-top: 1px solid var(--table-border); margin-top: 40px;
+    }
+    .footer-quote { font-size: 13px; color: var(--text-muted); font-style: italic; margin-bottom: 12px; }
+    .footer-links { font-size: 13px; color: var(--text-muted); }
+    .footer-links a { color: var(--primary); text-decoration: none; }
+    .footer-links a:hover { text-decoration: underline; }
+    .footer-links .sep { margin: 0 8px; }
+  </style>
+  <link rel="stylesheet" href="/theme.css">
+
+  
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" style="padding: 24px 0;">
+    <div class="container">
+      <div class="theme-toggle-wrapper">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Dark Mode">
+          <span class="sun">☀️</span>
+          <span class="moon">🌙</span>
+        </button>
+      </div>
+      <div class="site-title-h1" style="font-size: 24px; margin-bottom: 16px;"><a href="/" style="text-decoration: none; color: inherit;">GaugeScale</a></div>
+      <nav class="main-nav" style="justify-content: center; margin-top: 0; margin-bottom: 0;">
+        <a href="/gauge-calculator" class="nav-link">Knitting</a>
+        <a href="/crochet-gauge" class="nav-link">Crochet</a>
+        <a href="/pattern-size-calculator" class="nav-link">Size Calc</a>
+        <a href="/yarn-substitution" class="nav-link">Yarn Sub</a>
+        <a href="/how-to-measure-gauge" class="nav-link">Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width: 680px; padding-top: 40px; padding-bottom: 60px;">
+    <h1 style="font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 32px;">About GaugeScale</h1>
+    <div class="content" style="color: var(--text-main); line-height: 1.7; font-size: 16px;">
+      
+      <p style="margin-bottom: 16px;">GaugeScale was built out of a simple frustration: doing complex math for knitting and crochet patterns shouldn't require logging in, watching ads, or paying for a premium subscription.</p>
+      
+      <h2 style="margin-top: 32px; margin-bottom: 16px;">Our Mission</h2>
+      <p style="margin-bottom: 16px;">We believe in providing clean, instant, and honest mathematical tools for the crafting community. Whether you are trying to scale a vintage pattern, substitute an discontinued yarn, or just convert a gauge swatch, our calculators are designed to give you the answer immediately.</p>
+      
+      <h2 style="margin-top: 32px; margin-bottom: 16px;">Built for Crafters</h2>
+      <p style="margin-bottom: 16px;">Our tools are built with mobile users in mind, making it easy to double-check a calculation while sitting at your local yarn store or relaxing on the couch with your latest project.</p>
+    
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-quote">Made for knitters and crocheters who like clean tools and honest math.</p>
+      <p class="footer-links">
+        © 2025 GaugeScale
+        <span class="sep">·</span>
+        <a href="/privacy-policy">Privacy Policy</a>
+        <span class="sep">·</span>
+        <a href="/terms-and-conditions">Terms & Conditions</a>
+        <span class="sep">·</span>
+        <a href="/about">About</a>
+        <span class="sep">·</span>
+        <a href="/contact">Contact</a></p>
+    </div>
+  </footer>
+
+  <script is:inline id="theme-init">
+    (function() {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      
+      const savedTheme = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
+      
+      root.setAttribute('data-theme', initialTheme);
+
+      if(themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const current = root.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
