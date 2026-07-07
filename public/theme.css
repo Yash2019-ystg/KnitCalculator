@@ -69,7 +69,10 @@ p, .card-subtitle, .toggle-text, .mistake-body, .form-label, .ref-result, .expla
 .site-header {
   position: relative;
 }
-.site-header h1 {
+.site-header h1, .site-header .site-title-h1 {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 0;
   background: linear-gradient(135deg, var(--primary), var(--accent)) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;

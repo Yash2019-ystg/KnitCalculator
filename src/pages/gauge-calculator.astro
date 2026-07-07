@@ -6,10 +6,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="canonical" href="https://www.stitchscale.com/gauge-calculator">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Knitting Gauge Calculator & Pattern Scaler | StitchScale</title>
-  <meta name="description" content="Free knitting gauge converter and pattern scaler. Paste your entire pattern and convert all stitch counts instantly. Works for knitting and crochet.">
+  <meta name="description" content="Free knitting gauge calculator. Paste your entire pattern and convert all stitch counts instantly. Includes repeat rounding and border stitch handling.">
   <meta name="keywords" content="knitting gauge calculator, pattern scaler, crochet gauge converter, stitch count converter, knitting needle size converter">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -345,6 +346,23 @@ input:focus, textarea:focus, select:focus {
 }
 </style>
   <link rel="stylesheet" href="/theme.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Knitting Gauge Calculator & Pattern Scaler",
+  "url": "https://www.stitchscale.com/gauge-calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free knitting gauge calculator. Paste your entire pattern and convert all stitch counts instantly. Includes repeat rounding and border stitch handling."
+}
+  </script>
 </head>
 <body>
 
@@ -360,7 +378,7 @@ input:focus, textarea:focus, select:focus {
         </button>
       </div>
       
-      <h1>StitchScale</h1>
+      <div class="site-title-h1">StitchScale</div>
       
       <nav class="main-nav">
         <a href="/gauge-calculator" class="nav-link active">Knitting</a>
@@ -371,19 +389,22 @@ input:focus, textarea:focus, select:focus {
       </nav>
 
       
-      <h2 class="tool-title">Knitting Gauge Converter</h2>
+      <h1 class="tool-title">Knitting Gauge Calculator & Pattern Scaler</h1>
       <p>Convert knitting pattern stitch counts instantly.</p>
     </div>
   </header>
 
   <main class="container">
+    <p class="intro-seo-links" style="margin-bottom: 24px; font-size: 14px; color: var(--text-muted);">
+      If you are unsure of your numbers, learn <a href="/how-to-measure-gauge" style="color: var(--primary);">how to measure your gauge</a> first. If you're swapping yarns, our <a href="/yarn-substitution" style="color: var(--primary);">yarn substitution calculator</a> can help.
+    </p>
 
     <!-- ============================================================
          SECTION 2 — GAUGE CONVERTER
          ============================================================ -->
     <section class="card" id="gauge-card">
       <div class="card-header">
-        <div class="card-title">
+        <h2 class="card-title">
           <div class="card-icon">⊞</div>
           Gauge Converter
         </div>
@@ -394,8 +415,8 @@ input:focus, textarea:focus, select:focus {
             <span class="toggle-slider"></span>
           </label>
           <span id="toggle-label-right" class="toggle-text">cm</span>
-        </div>
-      </div>
+        </h2>
+    </div>
 
       <div class="gauge-grid">
         <!-- Left column: Pattern gauge -->
@@ -468,12 +489,12 @@ input:focus, textarea:focus, select:focus {
          ============================================================ -->
     <section class="card" id="batch-card">
       <div class="card-header">
-        <div class="card-title">
+        <h2 class="card-title">
           <div class="card-icon">⊕</div>
           Batch Pattern Scaler
           <span class="info-icon" tabindex="0" data-tooltip="Paste all the stitch or row counts from your pattern. StitchScale will multiply each number by your gauge ratio and show the converted counts you should use.">i</span>
-        </div>
-      </div>
+        </h2>
+    </div>
       <p class="card-subtitle">Paste all your pattern numbers and convert them in one click.</p>
 
       <div class="batch-layout">
@@ -541,19 +562,19 @@ input:focus, textarea:focus, select:focus {
          ============================================================ -->
     <section class="card" id="ref-card">
       <div class="card-header">
-        <div class="card-title">
+        <h2 class="card-title">
           <div class="card-icon">☰</div>
           Quick Reference &amp; Converters
-        </div>
-      </div>
+        </h2>
+    </div>
 
       <div class="ref-grid">
         <!-- Sub-tool A: Needle Sizes -->
         <div class="ref-card">
-          <div class="ref-card-title">
+          <h3 class="ref-card-title">
             Needle / Hook Size
             <span class="info-icon" tabindex="0" data-tooltip="Convert between US, UK, and metric needle/hook sizes instantly.">i</span>
-          </div>
+          </h3>
           <div class="form-group" style="margin-bottom:0">
             <select id="needle-select">
               <option value="">Select US size…</option>
@@ -580,10 +601,10 @@ input:focus, textarea:focus, select:focus {
 
         <!-- Sub-tool B: Yarn Weight -->
         <div class="ref-card">
-          <div class="ref-card-title">
+          <h3 class="ref-card-title">
             Yarn Weight Reference
             <span class="info-icon" tabindex="0" data-tooltip="Standard yarn weight categories with typical gauge ranges, needle sizes, and common uses based on Craft Yarn Council standards.">i</span>
-          </div>
+          </h3>
           <div class="form-group" style="margin-bottom:0">
             <select id="yarn-select">
               <option value="">Select weight…</option>
@@ -601,7 +622,7 @@ input:focus, textarea:focus, select:focus {
 
         <!-- Sub-tool C: Length Converter -->
         <div class="ref-card">
-          <div class="ref-card-title">Inches ↔ CM</div>
+          <h3 class="ref-card-title">Inches ↔ CM</h3>
           <div class="form-group" style="margin-bottom:0">
             <input type="number" id="length-input" placeholder="Enter value" step="any" min="0" autocomplete="off">
           </div>

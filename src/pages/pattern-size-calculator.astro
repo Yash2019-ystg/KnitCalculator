@@ -6,10 +6,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="canonical" href="https://www.stitchscale.com/pattern-size-calculator">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Knitting Pattern Size Calculator — Resize Any Pattern | StitchScale</title>
-<meta name="description" content="Free knitting pattern size calculator. Scale any pattern measurement to fit your gauge. Includes construction type safety check and gauge difference warning.">
+<meta name="description" content="Scale knitting pattern measurements to fit your gauge. Includes construction type safety check — warns you when simple scaling won't work.">
 <meta name="keywords" content="knitting pattern size calculator, resize knitting pattern, scale knitting pattern, knitting pattern grading, knitting size adjustment calculator">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -386,6 +387,23 @@ input:focus, select:focus {
 }
 </style>
   <link rel="stylesheet" href="/theme.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Knitting Pattern Size Calculator",
+  "url": "https://www.stitchscale.com/pattern-size-calculator",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Scale knitting pattern measurements to fit your gauge. Includes construction type safety check — warns you when simple scaling won't work."
+}
+  </script>
 </head>
 <body>
 
@@ -401,7 +419,7 @@ input:focus, select:focus {
         </button>
       </div>
       
-      <h1>StitchScale</h1>
+      <div class="site-title-h1">StitchScale</div>
       
       <nav class="main-nav">
         <a href="/gauge-calculator" class="nav-link ">Knitting</a>
@@ -412,23 +430,26 @@ input:focus, select:focus {
       </nav>
 
       
-      <h2 class="tool-title">Pattern Size Calculator</h2>
+      <h1 class="tool-title">Knitting Pattern Size Calculator</h1>
       <p>Calculate physical measurements from your stitch counts.</p>
     </div>
   </header>
 
 <main class="container">
+    <p class="intro-seo-links" style="margin-bottom: 24px; font-size: 14px; color: var(--text-muted);">
+      For stitch counts, use our <a href="/gauge-calculator" style="color: var(--primary);">gauge calculator</a>. Unsure about your numbers? Learn <a href="/how-to-measure-gauge" style="color: var(--primary);">how to measure your gauge</a>.
+    </p>
 
   <!-- ============================================================
        CARD 1 — GAUGE INPUT & CONSTRUCTION WARNING
        ============================================================ -->
   <section class="card" id="gauge-card">
     <div class="card-header">
-      <div class="card-title">
+      <h2 class="card-title">
         <div class="card-icon">⊞</div>
         Pattern Size Calculator
         <span class="info-icon" tabindex="0" data-tooltip="Resize a knitting or crochet pattern from one size to another using your gauge. Enter your gauge and the pattern's gauge, then scale any measurements.">i</span>
-      </div>
+      </h2>
     </div>
     <p class="card-subtitle">Scale pattern measurements to fit your gauge and your size.</p>
 
@@ -506,10 +527,10 @@ input:focus, select:focus {
        ============================================================ -->
   <section class="card" id="batch-measurements-card">
     <div class="card-header">
-      <div class="card-title">
+      <h2 class="card-title">
         <div class="card-icon">📐</div>
         Scale Your Measurements
-      </div>
+      </h2>
     </div>
     <p class="card-subtitle">Enter the measurements from your pattern and see your scaled versions instantly.</p>
 
@@ -541,10 +562,10 @@ input:focus, select:focus {
        ============================================================ -->
   <section class="card" id="single-calc-card">
     <div class="card-header">
-      <div class="card-title">
+      <h2 class="card-title">
         <div class="card-icon">⊕</div>
         Quick Single Measurement
-      </div>
+      </h2>
     </div>
     <p class="card-subtitle">Convert one measurement at a time.</p>
 
@@ -572,11 +593,11 @@ input:focus, select:focus {
        ============================================================ -->
   <section class="card" id="gauge-diff-card">
     <div class="card-header">
-      <div class="card-title">
+      <h2 class="card-title">
         <div class="card-icon">⚖</div>
         Gauge Difference Check
         <span class="info-icon" tabindex="0" data-tooltip="Your stitch gauge and row gauge don't always change by the same percentage. When they differ significantly, width measurements and length measurements scale differently — which can distort the proportions of your finished garment.">i</span>
-      </div>
+      </h2>
     </div>
 
     <div id="diff-box" class="diff-box">
@@ -601,10 +622,10 @@ input:focus, select:focus {
        ============================================================ -->
   <section class="card" id="limitations-card">
     <div class="card-header">
-      <div class="card-title">
+      <h2 class="card-title">
         <div class="card-icon" style="background: var(--card-bg)5F5; color:#C0392B;">✗</div>
         What This Tool Cannot Do
-      </div>
+      </h2>
     </div>
     <p class="card-subtitle">Honest limitations — read before scaling a complex garment.</p>
 

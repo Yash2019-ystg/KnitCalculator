@@ -6,10 +6,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="canonical" href="https://www.stitchscale.com/yarn-substitution">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yarn Substitution Calculator — Compatibility Checker & Yardage | StitchScale</title>
-  <meta name="description" content="Free yarn substitution calculator. Check if your substitute yarn is compatible, get a fiber behavior warning, and calculate exactly how many skeins you need.">
+  <title>Yarn Substitution Calculator — Compatibility & Yardage | StitchScale</title>
+  <meta name="description" content="Check if your substitute yarn is compatible before you buy. Get a fiber behavior verdict and exact skein count — free, no sign-up.">
   <meta name="keywords" content="yarn substitution calculator, yarn compatibility checker, how many skeins do I need, yarn yardage calculator, knitting yarn swap">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -266,6 +267,23 @@ input:focus, select:focus {
 }
 </style>
   <link rel="stylesheet" href="/theme.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Yarn Substitution Calculator",
+  "url": "https://www.stitchscale.com/yarn-substitution",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Check if your substitute yarn is compatible before you buy. Get a fiber behavior verdict and exact skein count — free, no sign-up."
+}
+  </script>
 </head>
 <body>
 
@@ -281,7 +299,7 @@ input:focus, select:focus {
         </button>
       </div>
       
-      <h1>StitchScale</h1>
+      <div class="site-title-h1">StitchScale</div>
       
       <nav class="main-nav">
         <a href="/gauge-calculator" class="nav-link ">Knitting</a>
@@ -292,24 +310,27 @@ input:focus, select:focus {
       </nav>
 
       
-      <h2 class="tool-title">Yarn Substitution Calculator</h2>
+      <h1 class="tool-title">Yarn Substitution Calculator</h1>
       <p>Estimate yardage requirements when swapping yarn weights.</p>
     </div>
   </header>
 
   <main class="container">
+    <p class="intro-seo-links" style="margin-bottom: 24px; font-size: 14px; color: var(--text-muted);">
+      Explore our other <a href="/" style="color: var(--primary);">knitting tools</a>, including the <a href="/gauge-calculator" style="color: var(--primary);">gauge calculator</a> to scale your next project.
+    </p>
 
     <!-- ============================================================
          CARD 1: YARN COMPATIBILITY CHECKER
          ============================================================ -->
     <section class="card" id="compat-card">
       <div class="card-header">
-        <div class="card-title">
+        <h2 class="card-title">
           <div class="card-icon">⇄</div>
           Yarn Compatibility Checker
           <span class="info-icon" tabindex="0" data-tooltip="Enter your original yarn and substitute yarn details to get an instant compatibility verdict before you commit to buying.">i</span>
-        </div>
-      </div>
+        </h2>
+    </div>
 
       <div class="two-col">
         <!-- Left column: Original yarn -->
@@ -452,11 +473,11 @@ input:focus, select:focus {
          ============================================================ -->
     <section class="card" id="quick-calc-card">
       <div class="card-header">
-        <div class="card-title">
+        <h2 class="card-title">
           <div class="card-icon">➗</div>
           Quick Yardage Calculator
-        </div>
-      </div>
+        </h2>
+    </div>
       <p class="card-subtitle">Already know your yarns are compatible? Just calculate how many skeins you need.</p>
 
       <div class="quick-row">
@@ -498,11 +519,11 @@ input:focus, select:focus {
          ============================================================ -->
     <section class="card" id="fiber-guide-card">
       <div class="card-header">
-        <div class="card-title">
+        <h2 class="card-title">
           <div class="card-icon">☰</div>
           Fiber Behavior Quick Reference
-        </div>
-      </div>
+        </h2>
+    </div>
       <p class="card-subtitle">Understanding how different fibers behave helps you make better substitution decisions.</p>
 
       <div class="table-wrapper">

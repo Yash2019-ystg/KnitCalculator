@@ -6,10 +6,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="canonical" href="https://www.stitchscale.com/crochet-gauge">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Crochet Gauge Calculator & Pattern Scaler | StitchScale</title>
-  <meta name="description" content="Free crochet gauge calculator and pattern scaler. Enter your hook size and swatch measurements, then convert your entire pattern at once. Includes stitch abbreviation guide and hook size converter.">
+  <meta name="description" content="Free crochet gauge calculator and pattern scaler. Convert stitch counts, look up hook sizes, and decode crochet abbreviations instantly.">
   <meta name="keywords" content="crochet gauge calculator, crochet pattern scaler, crochet hook size converter, crochet stitch abbreviations, crochet gauge conversion">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -369,6 +370,23 @@ input:focus, textarea:focus, select:focus {
 }
 </style>
   <link rel="stylesheet" href="/theme.css">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crochet Gauge Calculator & Pattern Scaler",
+  "url": "https://www.stitchscale.com/crochet-gauge",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Free crochet gauge calculator and pattern scaler. Convert stitch counts, look up hook sizes, and decode crochet abbreviations instantly."
+}
+  </script>
 </head>
 <body>
 
@@ -384,7 +402,7 @@ input:focus, textarea:focus, select:focus {
         </button>
       </div>
       
-      <h1>StitchScale</h1>
+      <div class="site-title-h1">StitchScale</div>
       
       <nav class="main-nav">
         <a href="/gauge-calculator" class="nav-link ">Knitting</a>
@@ -395,19 +413,22 @@ input:focus, textarea:focus, select:focus {
       </nav>
 
       
-      <h2 class="tool-title">Crochet Gauge Converter</h2>
+      <h1 class="tool-title">Crochet Gauge Calculator & Pattern Scaler</h1>
       <p>Scale crochet patterns and adjust hook sizes.</p>
     </div>
   </header>
 
   <main class="container">
+    <p class="intro-seo-links" style="margin-bottom: 24px; font-size: 14px; color: var(--text-muted);">
+      Unsure of your numbers? Read our guide on <a href="/how-to-measure-gauge" style="color: var(--primary);">how to measure crochet gauge</a>, or return to <a href="/" style="color: var(--primary);">all tools</a>.
+    </p>
 
     <!-- ============================================================
          CARD 1 — CROCHET GAUGE CONVERTER
          ============================================================ -->
     <section class="card" id="gauge-card">
       <div class="card-header">
-        <div class="card-title">
+        <h2 class="card-title">
           <div class="card-icon">⊞</div>
           Crochet Gauge Converter
           <span class="info-icon" tabindex="0" data-tooltip="Gauge tells you how many stitches and rows fit into a measured square of crochet fabric. If your gauge doesn't match the pattern, your finished project will come out the wrong size.">i</span>
@@ -419,8 +440,8 @@ input:focus, textarea:focus, select:focus {
             <span class="toggle-slider"></span>
           </label>
           <span id="toggle-label-right" class="toggle-text">cm</span>
-        </div>
-      </div>
+        </h2>
+    </div>
       <p class="card-subtitle">Enter the pattern gauge and your swatch gauge to calculate your adjustment multipliers.</p>
 
       <div class="gauge-grid">
@@ -498,12 +519,12 @@ input:focus, textarea:focus, select:focus {
          ============================================================ -->
     <section class="card" id="batch-card">
       <div class="card-header">
-        <div class="card-title">
+        <h2 class="card-title">
           <div class="card-icon">⊕</div>
           Batch Pattern Scaler
           <span class="info-icon" tabindex="0" data-tooltip="Paste all the stitch and row counts from your crochet pattern at once and convert them all instantly — no need to calculate each number separately.">i</span>
-        </div>
-      </div>
+        </h2>
+    </div>
       <p class="card-subtitle">Paste all your pattern numbers and convert them in one click.</p>
 
       <div class="batch-layout">
@@ -571,19 +592,19 @@ input:focus, textarea:focus, select:focus {
          ============================================================ -->
     <section class="card" id="ref-card">
       <div class="card-header">
-        <div class="card-title">
+        <h2 class="card-title">
           <div class="card-icon">☰</div>
           Quick Reference &amp; Converters
-        </div>
-      </div>
+        </h2>
+    </div>
 
       <div class="ref-grid">
         <!-- Sub-tool A: Hook Sizes -->
         <div class="ref-card">
-          <div class="ref-card-title">
+          <h3 class="ref-card-title">
             Crochet Hook Size
             <span class="info-icon" tabindex="0" data-tooltip="Crochet hook sizes differ between US, metric, and UK/Canadian systems. US sizes use letters/numbers while metric uses millimeters.">i</span>
-          </div>
+          </h3>
           <div class="form-group" style="margin-bottom:0">
             <select id="hook-select">
               <option value="">SELECT US HOOK SIZE…</option>
@@ -610,10 +631,10 @@ input:focus, textarea:focus, select:focus {
 
         <!-- Sub-tool B: Stitch Abbreviations -->
         <div class="ref-card">
-          <div class="ref-card-title">
+          <h3 class="ref-card-title">
             Crochet Stitch Abbreviations
             <span class="info-icon" tabindex="0" data-tooltip="Pattern abbreviations vary by country. US and UK crochet patterns use DIFFERENT names for the same stitches — a UK double crochet is a US single crochet.">i</span>
-          </div>
+          </h3>
           <div class="form-group" style="margin-bottom:0">
             <select id="stitch-select">
               <option value="">SELECT A STITCH…</option>
@@ -637,7 +658,7 @@ input:focus, textarea:focus, select:focus {
 
         <!-- Sub-tool C: Length Converter -->
         <div class="ref-card">
-          <div class="ref-card-title">Inches ↔ CM</div>
+          <h3 class="ref-card-title">Inches ↔ CM</h3>
           <div class="form-group" style="margin-bottom:0">
             <input type="number" id="length-input" placeholder="Enter value" step="any" min="0" autocomplete="off">
           </div>
@@ -655,11 +676,11 @@ input:focus, textarea:focus, select:focus {
          ============================================================ -->
     <section class="card" id="height-card">
       <div class="card-header">
-        <div class="card-title">
+        <h2 class="card-title">
           <div class="card-icon">↕</div>
           Stitch Height Reference
-        </div>
-      </div>
+        </h2>
+    </div>
       <p class="card-subtitle">Row gauge varies by stitch type. Use this to understand why your row gauge may not match — and how to adjust.</p>
 
       <div class="table-wrapper">
