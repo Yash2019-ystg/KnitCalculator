@@ -1,15 +1,15 @@
 ---
-// StitchScale — Crochet Gauge Page
+// GaugeScale — Crochet Gauge Page
 // No Astro components, no islands, no hydration, no client directives.
 // All CSS and JS are marked is:inline so Astro passes them through untouched.
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="canonical" href="https://www.stitchscale.com/crochet-gauge">
+  <link rel="canonical" href="https://www.gaugescale.com/crochet-gauge">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Crochet Gauge Calculator & Pattern Scaler | StitchScale</title>
+  <title>Crochet Gauge Calculator & Pattern Scaler | GaugeScale</title>
   <meta name="description" content="Free crochet gauge calculator and pattern scaler. Convert stitch counts, look up hook sizes, and decode crochet abbreviations instantly.">
   <meta name="keywords" content="crochet gauge calculator, crochet pattern scaler, crochet hook size converter, crochet stitch abbreviations, crochet gauge conversion">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -376,7 +376,7 @@ input:focus, textarea:focus, select:focus {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Crochet Gauge Calculator & Pattern Scaler",
-  "url": "https://www.stitchscale.com/crochet-gauge",
+  "url": "https://www.gaugescale.com/crochet-gauge",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Web",
   "offers": {
@@ -402,7 +402,7 @@ input:focus, textarea:focus, select:focus {
         </button>
       </div>
       
-      <div class="site-title-h1">StitchScale</div>
+      <div class="site-title-h1">GaugeScale</div>
       
       <nav class="main-nav">
         <a href="/gauge-calculator" class="nav-link ">Knitting</a>
@@ -432,7 +432,7 @@ input:focus, textarea:focus, select:focus {
           <div class="card-icon">⊞</div>
           Crochet Gauge Converter
           <span class="info-icon" tabindex="0" data-tooltip="Gauge tells you how many stitches and rows fit into a measured square of crochet fabric. If your gauge doesn't match the pattern, your finished project will come out the wrong size.">i</span>
-        </div>
+        </h2>
         <div class="toggle-container">
           <span id="toggle-label-left" class="toggle-text active">inches</span>
           <label class="toggle-switch">
@@ -440,7 +440,7 @@ input:focus, textarea:focus, select:focus {
             <span class="toggle-slider"></span>
           </label>
           <span id="toggle-label-right" class="toggle-text">cm</span>
-        </h2>
+        </div>
     </div>
       <p class="card-subtitle">Enter the pattern gauge and your swatch gauge to calculate your adjustment multipliers.</p>
 
@@ -764,7 +764,7 @@ input:focus, textarea:focus, select:focus {
        ============================================================ -->
   <footer class="site-footer">
     <div class="container">
-      &copy; 2025 StitchScale
+      &copy; 2025 GaugeScale
       <span class="sep">&middot;</span>
       <a href="/privacy-policy">Privacy Policy</a>
       <span class="sep">&middot;</span>
@@ -877,7 +877,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function saveGauge() {
     if (document.getElementById('remember-gauge').checked) {
-      localStorage.setItem('stitchscale_crochet_gauge', JSON.stringify({
+      localStorage.setItem('gaugescale_crochet_gauge', JSON.stringify({
         pSt: document.getElementById('pattern-stitches').value,
         pRw: document.getElementById('pattern-rows').value,
         ySt: document.getElementById('your-stitches').value,
@@ -890,13 +890,13 @@ document.addEventListener('DOMContentLoaded', function() {
     if (this.checked) {
       saveGauge();
     } else {
-      localStorage.removeItem('stitchscale_crochet_gauge');
+      localStorage.removeItem('gaugescale_crochet_gauge');
     }
   });
 
   document.getElementById('clear-gauge').addEventListener('click', function(e) {
     e.preventDefault();
-    localStorage.removeItem('stitchscale_crochet_gauge');
+    localStorage.removeItem('gaugescale_crochet_gauge');
     document.getElementById('remember-gauge').checked = false;
     ['pattern-stitches', 'pattern-rows', 'your-stitches', 'your-rows'].forEach(function(id) {
       document.getElementById(id).value = '';
@@ -906,7 +906,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Load on startup
   (function loadSavedGauge() {
-    var saved = localStorage.getItem('stitchscale_crochet_gauge');
+    var saved = localStorage.getItem('gaugescale_crochet_gauge');
     if (saved) {
       try {
         var d = JSON.parse(saved);

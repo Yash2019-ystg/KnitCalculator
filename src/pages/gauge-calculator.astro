@@ -1,15 +1,15 @@
 ---
-// StitchScale — Pure static HTML page
+// GaugeScale — Pure static HTML page
 // No Astro components, no islands, no hydration, no client directives.
 // All CSS and JS are marked is:inline so Astro passes them through untouched.
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="canonical" href="https://www.stitchscale.com/gauge-calculator">
+  <link rel="canonical" href="https://www.gaugescale.com/gauge-calculator">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Knitting Gauge Calculator & Pattern Scaler | StitchScale</title>
+  <title>Knitting Gauge Calculator & Pattern Scaler | GaugeScale</title>
   <meta name="description" content="Free knitting gauge calculator. Paste your entire pattern and convert all stitch counts instantly. Includes repeat rounding and border stitch handling.">
   <meta name="keywords" content="knitting gauge calculator, pattern scaler, crochet gauge converter, stitch count converter, knitting needle size converter">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -352,7 +352,7 @@ input:focus, textarea:focus, select:focus {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Knitting Gauge Calculator & Pattern Scaler",
-  "url": "https://www.stitchscale.com/gauge-calculator",
+  "url": "https://www.gaugescale.com/gauge-calculator",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Web",
   "offers": {
@@ -378,7 +378,7 @@ input:focus, textarea:focus, select:focus {
         </button>
       </div>
       
-      <div class="site-title-h1">StitchScale</div>
+      <div class="site-title-h1">GaugeScale</div>
       
       <nav class="main-nav">
         <a href="/gauge-calculator" class="nav-link active">Knitting</a>
@@ -407,7 +407,8 @@ input:focus, textarea:focus, select:focus {
         <h2 class="card-title">
           <div class="card-icon">⊞</div>
           Gauge Converter
-        </div>
+        
+        </h2>
         <div class="toggle-container">
           <span id="toggle-label-left" class="toggle-text active">inches</span>
           <label class="toggle-switch">
@@ -415,7 +416,7 @@ input:focus, textarea:focus, select:focus {
             <span class="toggle-slider"></span>
           </label>
           <span id="toggle-label-right" class="toggle-text">cm</span>
-        </h2>
+        </div>
     </div>
 
       <div class="gauge-grid">
@@ -492,7 +493,7 @@ input:focus, textarea:focus, select:focus {
         <h2 class="card-title">
           <div class="card-icon">⊕</div>
           Batch Pattern Scaler
-          <span class="info-icon" tabindex="0" data-tooltip="Paste all the stitch or row counts from your pattern. StitchScale will multiply each number by your gauge ratio and show the converted counts you should use.">i</span>
+          <span class="info-icon" tabindex="0" data-tooltip="Paste all the stitch or row counts from your pattern. GaugeScale will multiply each number by your gauge ratio and show the converted counts you should use.">i</span>
         </h2>
     </div>
       <p class="card-subtitle">Paste all your pattern numbers and convert them in one click.</p>
@@ -642,7 +643,7 @@ input:focus, textarea:focus, select:focus {
        ============================================================ -->
   <footer class="site-footer">
     <div class="container">
-      &copy; 2025 StitchScale
+      &copy; 2025 GaugeScale
       <span class="sep">&middot;</span>
       <a href="/privacy-policy">Privacy Policy</a>
       <span class="sep">&middot;</span>
@@ -773,7 +774,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function saveGauge() {
     if (document.getElementById('remember-gauge').checked) {
-      localStorage.setItem('stitchscale_gauge', JSON.stringify({
+      localStorage.setItem('gaugescale_gauge', JSON.stringify({
         pSt: document.getElementById('pattern-stitches').value,
         pRw: document.getElementById('pattern-rows').value,
         ySt: document.getElementById('your-stitches').value,
@@ -786,13 +787,13 @@ document.addEventListener('DOMContentLoaded', function() {
     if (this.checked) {
       saveGauge();
     } else {
-      localStorage.removeItem('stitchscale_gauge');
+      localStorage.removeItem('gaugescale_gauge');
     }
   });
 
   document.getElementById('clear-gauge').addEventListener('click', function(e) {
     e.preventDefault();
-    localStorage.removeItem('stitchscale_gauge');
+    localStorage.removeItem('gaugescale_gauge');
     document.getElementById('remember-gauge').checked = false;
     ['pattern-stitches', 'pattern-rows', 'your-stitches', 'your-rows'].forEach(function(id) {
       document.getElementById(id).value = '';
@@ -802,7 +803,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Load saved gauge on startup
   (function loadSavedGauge() {
-    var saved = localStorage.getItem('stitchscale_gauge');
+    var saved = localStorage.getItem('gaugescale_gauge');
     if (saved) {
       try {
         var d = JSON.parse(saved);
